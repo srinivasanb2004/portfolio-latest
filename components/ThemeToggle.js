@@ -1,9 +1,72 @@
 'use client';
-import { useEffect, useState } from 'react';
+
+import { useEffect, useSyncExternalStore } from 'react';
 import { Sun, Moon } from 'lucide-react';
+
+const THEME_KEY = 'portfolio-theme-green';
+const THEME_EVENT = 'portfolio-theme-change';
+let fallbackTheme;
+
+function getSnapshot() {
+  if (fallbackTheme !== undefined) return fallbackTheme;
+  try {
+    return window.localStorage.getItem(THEME_KEY) === 'light';
+  } catch {
+    return false;
+  }
+}
+
+function getServerSnapshot() {
+  return false;
+}
+
+function subscribe(callback) {
+  function handleStorage(event) {
+    if (event.key === THEME_KEY || event.key === null) {
+      fallbackTheme = undefined;
+      callback();
+    }
+  }
+
+  window.addEventListener('storage', handleStorage);
+  window.addEventListener(THEME_EVENT, callback);
+
+  return () => {
+    window.removeEventListener('storage', handleStorage);
+    window.removeEventListener(THEME_EVENT, callback);
+  };
+}
+
+function saveTheme(light) {
+  try {
+    window.localStorage.setItem(THEME_KEY, light ? 'light' : 'dark');
+    fallbackTheme = undefined;
+  } catch {
+    fallbackTheme = light;
+  }
+  window.dispatchEvent(new Event(THEME_EVENT));
+}
+
 export default function ThemeToggle() {
- const [light,setLight]=useState(false);
- useEffect(()=>{let value=false;try{value=localStorage.getItem('portfolio-theme-green')==='light'}catch{};document.body.classList.toggle('light-theme',value);document.body.classList.toggle('dark-theme',!value);setLight(value)},[]);
- function toggle(){const value=!light;setLight(value);document.body.classList.toggle('light-theme',value);document.body.classList.toggle('dark-theme',!value);try{localStorage.setItem('portfolio-theme-green',value?'light':'dark')}catch{}}
- return <button className="theme-toggle" onClick={toggle} aria-label={light?'Switch to dark theme':'Switch to light theme'}>{light?<Moon size={18}/>:<Sun size={18}/>}</button>;
+  const light = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+
+  useEffect(() => {
+    document.body.classList.toggle('light-theme', light);
+    document.body.classList.toggle('dark-theme', !light);
+  }, [light]);
+
+  function toggle() {
+    saveTheme(!getSnapshot());
+  }
+
+  return (
+    <button
+      type="button"
+      className="theme-toggle"
+      onClick={toggle}
+      aria-label={light ? 'Switch to dark theme' : 'Switch to light theme'}
+    >
+      {light ? <Moon size={18} /> : <Sun size={18} />}
+    </button>
+  );
 }
