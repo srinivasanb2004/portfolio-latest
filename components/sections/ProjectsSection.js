@@ -149,6 +149,7 @@ export default function ProjectsSection() {
                   <div className="relative h-44 shrink-0 bg-gradient-to-br from-[#101110] to-[#1e293b] flex items-center justify-center overflow-hidden lg:h-auto lg:w-[44%]">
                     <div className="absolute inset-3 overflow-hidden rounded-2xl border border-white/10 bg-[#101110] shadow-2xl shadow-black/30">
                       <div className="project-preview-fallback"><FaCode aria-hidden="true" /><span>{project.title}</span><small>Explore the live demo below</small></div>
+                      {/* eslint-disable-next-line @next/next/no-img-element -- External screenshot service; preserve the existing error fallback. */}
                       <img
                         src={getDemoScreenshotUrl(project.demo)}
                         alt={`${project.title} demo preview`}
