@@ -56,7 +56,7 @@ export default function AboutSection() {
             </AnimatedHeading>
 
             <p className="text-[#e6e0d4] text-lg leading-8 mt-6">
-              Hi, I'm Srinivasan B, a Full Stack Developer passionate about
+              Hi, I&apos;m Srinivasan B, a Full Stack Developer passionate about
               building modern web applications using React, Next.js, Node.js,
               Express.js, and MongoDB.
             </p>
