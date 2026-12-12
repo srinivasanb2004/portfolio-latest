@@ -48,7 +48,7 @@ export default function ContactSection() {
         setStatus(data.message);
         e.target.reset();
       }
-    } catch (err) {
+    } catch {
       setIsError(true);
       setStatus('Network error. Please try again or email me directly.');
     } finally {
@@ -75,7 +75,7 @@ export default function ContactSection() {
             </p>
 
             <h2 className="text-4xl md:text-5xl font-bold leading-tight">
-              Let's Build Something
+              Let&apos;s Build Something
               <br />
               <span className="bg-gradient-to-r from-[#c9b38c] to-[#c9b38c] bg-clip-text text-transparent">
                 Amazing Together
@@ -83,7 +83,7 @@ export default function ContactSection() {
             </h2>
 
             <p className="text-[#a6a39b] text-lg leading-8 max-w-xl">
-              I'm currently available for freelance projects, internships,
+              I&apos;m currently available for freelance projects, internships,
               and full-time opportunities.
             </p>
           </AnimatedHeading>
