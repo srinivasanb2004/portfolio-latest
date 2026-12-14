@@ -2,46 +2,7 @@ import AnimatedHeading from '@/components/AnimatedHeading';
 import Reveal from '@/components/Reveal';
 import { FaBriefcase, FaCertificate } from 'react-icons/fa';
 
-const experience = [
-  {
-    role: 'Junior Full Stack Developer',
-    org: 'Twenty4 Jewellery Pvt Ltd',
-    period: 'Present',
-    description:
-      'Built and maintained full stack web applications using React, Next.js, Node.js, Express, and MongoDB — handling everything from UI design to API development and database architecture.',
-  },
-
-  {
-    role: 'Full stack developer intern',
-    org: 'Error Makes Clever Academy',
-    period: 'October 2024- December 2024',
-    description:
-      'Developed and styled interactive web interfaces with React, Next.js, and Tailwind CSS — implementing animations, responsive layouts, and pixel-perfect UI from design mockups.',
-  },
-];
-
-
-const certifications = [
-  {
-    title: 'Full Stack MERN Development',
-    issuer: 'Error Makes Clever Academy',
-    year: '2024',
-  },
-
-  {
-    title: 'Relational Database Management System',
-    issuer: 'NPTEL',
-    year: '2024',
-  },
-
-  {
-    title: 'Prompt Engineering',
-    issuer: 'Error Makes Clever Academy',
-    year: '2026',
-  },
-
-];
-
+import { experience, certifications } from '@/lib/portfolio';
 
 export default function ExperienceSection() {
   return (

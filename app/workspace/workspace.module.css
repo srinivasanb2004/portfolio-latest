@@ -1,0 +1,19 @@
+.shell { max-width: 860px; min-height: 100svh; margin: auto; padding: clamp(28px,6vw,72px) 22px; color: #f4ede5; background: #141316; }
+.shell h1 { font-size: clamp(34px,6vw,62px); line-height: 1.05; letter-spacing: -.05em; margin-bottom: 24px; }
+.shell h2 { margin: 36px 0 12px; font-size: 24px; }
+.shell h3 { font-weight: 650; }
+.shell p { color: #c9bdb3; margin: 6px 0 12px; }
+.shell a { color: #ffb084; text-decoration: underline; text-underline-offset: 4px; }
+.shell nav { display: flex; flex-wrap: wrap; gap: 20px; }
+.shell li { padding: 18px 0; border-top: 1px solid #68594d; }
+.shell button { padding: 10px 20px; min-height: 44px; color: #161011; background: #ffa171; cursor: pointer; }
+.login { display: grid; gap: 10px; max-width: 420px; margin-bottom: 24px; }
+.login input { padding: 12px; color: #fff; background: #211d20; border: 1px solid #947969; }
+
+.editor, .editor fieldset, .editor label { display: grid; gap: .65rem; }
+.editor { margin-top: 1.5rem; gap: 1.4rem; }
+.editor fieldset { min-width: 0; padding: 1rem; border: 1px solid #68594d; }
+.editor legend { padding-inline: .4rem; color: #ffb084; }
+.editor input, .editor textarea { padding: .65rem; background: #211d20; color: inherit; border: 1px solid #947969; width: 100%; }
+.editor textarea { min-height: 5rem; resize: vertical; }
+.editor button { justify-self: start; }

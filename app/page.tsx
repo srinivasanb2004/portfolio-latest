@@ -9,10 +9,29 @@ import ExperienceSection from '@/components/sections/ExperienceSection';
 import ProjectsSection from '@/components/sections/ProjectsSection';
 import ContactSection from '@/components/sections/ContactSection';
 import PortfolioChatbot from '@/components/PortfolioChatbot';
+import InteractiveBackground from '@/components/InteractiveBackground';
+import Navbar from '@/components/Navbar';
+import ScrollProgress from '@/components/ScrollProgress';
+import TechInteractions from '@/components/TechInteractions';
 
 import Footer from '@/components/Footer';
 
+export const metadata = { alternates: { canonical: '/' } };
+
 export default function Home() {
+  return (
+    <>
+      <a href="#home" className="skip-link">Skip to content</a>
+      <ScrollProgress />
+      <InteractiveBackground />
+      <TechInteractions />
+      <Navbar />
+      <PortfolioContent />
+    </>
+  );
+}
+
+function PortfolioContent() {
   return (
     <main className="relative isolate">
       <section id="home" className="cinematic-section">

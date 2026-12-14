@@ -1,5 +1,6 @@
 'use client';
 
+import { projects } from '@/lib/portfolio';
 import AnimatedHeading from '@/components/AnimatedHeading';
 import { motion, useReducedMotion } from 'framer-motion';
 
@@ -11,80 +12,7 @@ import {
   FaDatabase,
 } from 'react-icons/fa';
 
-const projects = [
-
-   {
-    title: 'Full Stack School Management Application',
-    description:
-      'A full-stack school management application for teachers to manage attendance, students, marks, fees, reports, and academic records with a paper-register inspired interface.',
-    tech: ['Next.js 15', 'React', 'TypeScript', 'Tailwind CSS', 'Prisma', 'PostgreSQL', 'JWT Auth', 'Vercel'],
-    icon: FaDatabase,
-    color: 'text-green-400',
-    github: 'https://github.com/srinivasanb2004/smart-teacher-register.git',
-    demo: 'https://smart-teacher-register-pej4.vercel.app/',
-  },
-
-
-   {
-    title: 'NOSTRA-Mens Clothing E-Comm App',
-    description:
-      'A responsive e-commerce clothing app for browsing, searching, and shopping fashion products online.',
-    tech: ['React', 'Next.js', 'TypeScript', 'Auth.js', 'Prisma'],
-    icon: FaCode,
-    color: 'text-yellow-400',
-    github: 'https://github.com/srinivasanb2004/NOSTRA-ECOMMERCE-NEXT-JS.git',
-    demo: 'https://nostra-mens-clothing.vercel.app/',
-  },
-
-   {
-    title: 'AI-Powered Expense Tracker',
-    description:
-      'A smart expense tracking application powered by AI for automated categorization and insights.',
-    tech: ['Next.js', 'Tailwind CSS','PostgreSQL', 'Supabase', 'Prisma','OCR', 'OpenAI API'],
-    icon: FaCode,
-    color: 'text-pink-400',
-    github: 'https://github.com/srinivasanb2004/ai-expense-tracker.git',
-    demo: 'https://ai-expense-tracker-sage-seven.vercel.app/',
-  },
-
-  {
-    title: 'Weather Forecast App',
-    description:
-      'Responsive weather application with live API data, search, humidity, and forecast details.',
-    tech: ['React', 'Weather API', 'CSS', 'Javascript'],
-    icon: FaCode,
-    color: 'text-[#c9b38c]',
-    github: 'https://github.com/srinivasanb2004/Weather-App.git',
-    demo: 'https://weather-app-two-pi-85.vercel.app/',
-  },
-
-
-  {
-    title: 'TRIP ADVISOR CLONE',
-    description:
-      'A responsive travel discovery web app inspired by TripAdvisor.',
-    tech: ['React', 'Next.js', 'Tailwind CSS', 'MySQL'],
-    icon: FaDatabase,
-    color: 'text-[#c9b38c]',
-    github: 'https://github.com/srinivasanb2004/TRIPADVISOR-CLONE.git',
-    demo: 'https://srinivasanb2004.github.io/TRIPADVISOR-CLONE/',
-  },
-
-
-
-  {
-    title: 'GreenDen Plant your Dream!',
-    description:
-      'Plants which turns your home as garden.',
-    tech: ['Node.js', 'Express', 'Nodemailer'],
-    icon: FaServer,
-    color: 'text-[#c9b38c]',
-    github: 'https://github.com/srinivasanb2004/Greenden-Tailwind.git',
-    demo: 'https://srinivasanb2004.github.io/Greenden-Tailwind/',
-  },
-
-
-];
+const projectIcons = { FaDatabase, FaCode, FaServer };
 
 function getDemoScreenshotUrl(demoUrl) {
   return `https://image.thum.io/get/width/1200/crop/760/noanimate/${demoUrl}`;
@@ -133,10 +61,11 @@ export default function ProjectsSection() {
             visitor scrolls on desktop. */}
         <div className="max-w-6xl mx-auto space-y-6 lg:space-y-20">
           {projects.map((project, index) => {
-            const Icon = project.icon;
+            const Icon = projectIcons[project.icon];
 
             return (
               <motion.article
+                id={'project-' + project.id}
                 key={project.title}
                 style={{ '--stack-offset': `${6 + index * 2.2}rem`, zIndex: index + 1 }}
                 initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}

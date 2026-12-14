@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { ArrowUpRight, Code2, ScanLine } from 'lucide-react';
 import Reveal from '@/components/Reveal';
-import { projectStories } from '@/components/projectStories';
+import { projectStories } from '@/lib/portfolio';
 
 export default function CaseStudiesSection() {
   const [selected, setSelected] = useState(0);

@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { Monitor, Server, Database, ArrowRight, RotateCcw } from 'lucide-react';
-import { projectStories } from './projectStories';
+import { projectStories } from '@/lib/portfolio';
 const icons = [Monitor, Server, Database];
 export default function ArchitectureExplorer() {
   const [projectIndex, setProjectIndex] = useState(0);

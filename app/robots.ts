@@ -1,12 +1,13 @@
+import { siteUrl } from '@/lib/site';
 import type { MetadataRoute } from 'next';
 
 export default function robots(): MetadataRoute.Robots {
-  const siteUrl = 'https://portfolio-latest-mu-rose.vercel.app/'; 
 
   return {
     rules: {
       userAgent: '*',
       allow: '/',
+      disallow: ['/admin', '/workspace'],
     },
     sitemap: `${siteUrl}/sitemap.xml`,
   };

@@ -1,3 +1,4 @@
+import { skillGroups } from '@/lib/portfolio';
 import SkillMachine from '@/components/SkillMachine';
 import {
   FaCss3Alt,
@@ -35,44 +36,14 @@ const technologies = [
   { name: 'GitHub', icon: FaGithub, color: 'text-[#e6e0d4]' },
 ];
 
-const skillGroups = [
-  {
-    title: 'Frontend',
-    icon: FaReact,
-    accent: 'bg-[#c9b38c]/15 text-[#c9b38c]',
-    skills: ['HTML5', 'CSS3', 'JavaScript', 'React', 'Next.js', 'Tailwind CSS'],
-  },
-  {
-    title: 'Backend',
-    icon: FaServer,
-    accent: 'bg-emerald-400/15 text-emerald-300',
-    skills: ['Node.js', 'Express', 'REST APIs', 'Authentication'],
-  },
-  {
-    title: 'Databases',
-    icon: FaDatabase,
-    accent: 'bg-violet-400/15 text-[#c9b38c]',
-    skills: ['MongoDB', 'MySQL', 'Database Design'],
-  },
-  {
-    title: 'Workflow',
-    icon: FaGitAlt,
-    accent: 'bg-orange-400/15 text-orange-300',
-    skills: ['Git', 'GitHub', 'Responsive Design', 'Deployment'],
-  },
-  {
-    title: 'AI & LLMs',
-    icon: FaBrain,
-    accent: 'bg-fuchsia-400/15 text-[#c9b38c]',
-    skills: ['Claude', 'GPT', 'Gemini', 'Prompt Engineering', 'LLM Integration', 'RAG'],
-  },
-  {
-    title: 'DevOps & Infra',
-    icon: FaRocket,
-    accent: 'bg-sky-400/15 text-[#c9b38c]',
-    skills: ['Docker', 'CI/CD', 'GitHub', 'GitLab', 'Vercel', 'Render', 'Supabase', 'MongoDB Atlas'],
-  },
-];
+const groupStyles = {
+  'Frontend': { icon: FaReact, accent: 'bg-[#c9b38c]/15 text-[#c9b38c]' },
+  'Backend': { icon: FaServer, accent: 'bg-emerald-400/15 text-emerald-300' },
+  'Databases': { icon: FaDatabase, accent: 'bg-violet-400/15 text-[#c9b38c]' },
+  'Workflow': { icon: FaGitAlt, accent: 'bg-orange-400/15 text-orange-300' },
+  'AI & LLMs': { icon: FaBrain, accent: 'bg-fuchsia-400/15 text-[#c9b38c]' },
+  'DevOps & Infra': { icon: FaRocket, accent: 'bg-sky-400/15 text-[#c9b38c]' },
+};
 
 function TechnologyTrack({ hidden = false }) {
   return (
@@ -114,30 +85,33 @@ export default function SkillsSection() {
         </div>
 
         <div className="mt-20 grid gap-6 md:grid-cols-2">
-          {skillGroups.map(({ title, icon: Icon, accent, skills }, index) => (
-            <article
-              className="skill-module-card min-h-48 rounded-3xl border border-slate-700/70 bg-slate-900/55 p-7 backdrop-blur-sm transition-colors duration-300 hover:border-[#c9b38c]/35 sm:p-8"
-              style={{ "--module-delay": `${index * -.7}s` }}
-              key={title}
-            >
-              <div className="mb-6 flex items-center gap-4">
-                <span className={`grid h-11 w-11 place-items-center rounded-xl ${accent}`}>
-                  <Icon aria-hidden="true" className="h-5 w-5" />
-                </span>
-                <h3 className="text-sm font-bold uppercase tracking-[0.12em] text-[#e6e0d4]">
-                  {title}
-                </h3>
-              </div>
-              <SkillMachine index={index} />
-              <ul className="flex flex-wrap gap-2.5" aria-label={`${title} skills`}>
-                {skills.map((skill) => (
-                  <li className="rounded-xl border border-slate-700 bg-slate-800/65 px-4 py-2 text-sm text-[#e6e0d4]" key={skill}>
-                    {skill}
-                  </li>
-                ))}
-              </ul>
-            </article>
-          ))}
+          {skillGroups.map(({ title, skills }, index) => {
+            const { icon: Icon, accent } = groupStyles[title];
+            return (
+              <article
+                className="skill-module-card min-h-48 rounded-3xl border border-slate-700/70 bg-slate-900/55 p-7 backdrop-blur-sm transition-colors duration-300 hover:border-[#c9b38c]/35 sm:p-8"
+                style={{ "--module-delay": `${index * -.7}s` }}
+                key={title}
+              >
+                <div className="mb-6 flex items-center gap-4">
+                  <span className={`grid h-11 w-11 place-items-center rounded-xl ${accent}`}>
+                    <Icon aria-hidden="true" className="h-5 w-5" />
+                  </span>
+                  <h3 className="text-sm font-bold uppercase tracking-[0.12em] text-[#e6e0d4]">
+                    {title}
+                  </h3>
+                </div>
+                <SkillMachine index={index} />
+                <ul className="flex flex-wrap gap-2.5" aria-label={`${title} skills`}>
+                  {skills.map((skill) => (
+                    <li className="rounded-xl border border-slate-700 bg-slate-800/65 px-4 py-2 text-sm text-[#e6e0d4]" key={skill}>
+                      {skill}
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>

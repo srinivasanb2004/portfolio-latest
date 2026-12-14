@@ -1,158 +1,128 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { FaPaperPlane, FaRobot, FaTimes } from 'react-icons/fa';
+import { ArrowUp, ArrowUpRight, RotateCcw, Sparkles, X } from 'lucide-react';
+import styles from './PortfolioChatbot.module.css';
 
-const profileAnswers = [
-  {
-    terms: ['hire', 'why should'],
-    answer: 'Srinivasan brings hands-on full-stack experience with React, Next.js, Node.js, Express, MongoDB, and modern UI development. His portfolio demonstrates practical projects across school management, e-commerce, AI expense tracking, weather, and travel applications.',
-  },
-  {
-    terms: ['skill', 'stack', 'technology', 'technologies', 'know', 'frontend', 'backend'],
-    answer: 'Srinivasan works with HTML, CSS, JavaScript, React, Next.js, Node.js, Express, MongoDB, MySQL, Tailwind CSS, Git, and GitHub.',
-  },
-  {
-    terms: ['experience', 'intern', 'job', 'work history', 'company'],
-    answer: 'Srinivasan is a Full Stack Developer Intern at Twenty4 Jewellery Pvt Ltd. Previously, he was a Full Stack Developer Intern at Error Makes Clever Academy from October to December 2024.',
-  },
-  {
-    terms: ['education', 'college', 'degree', 'graduate', 'graduation'],
-    answer: 'Srinivasan holds a B.Sc. in Information Technology from Sri Krishna Adithya College of Arts and Science. He graduated in 2024 with 86%.',
-  },
-  {
-    terms: ['project', 'portfolio', 'built', 'work'],
-    answer: 'His featured work includes a School Management Application, NOSTRA mens clothing e-commerce app, AI-Powered Expense Tracker, Weather Forecast App, Trip Advisor Clone, and GreenDen.',
-  },
-  {
-    terms: ['school', 'management'],
-    answer: 'The School Management Application helps teachers manage attendance, students, marks, fees, reports, and academic records. It uses Next.js, React, TypeScript, Tailwind CSS, Prisma, PostgreSQL, and JWT authentication.',
-  },
-  {
-    terms: ['expense', 'ai-powered', 'ocr'],
-    answer: 'The AI-Powered Expense Tracker provides automated expense categorization and insights. Its stack includes Next.js, Tailwind CSS, PostgreSQL, Supabase, Prisma, OCR, and the OpenAI API.',
-  },
-  {
-    terms: ['contact', 'email', 'phone', 'reach', 'hire', 'linkedin', 'github'],
-    answer: 'You can contact Srinivasan at bsrinivasan2004@gmail.com or +91 6381296152. He is based in Coimbatore, Tamil Nadu, India. His LinkedIn and GitHub links are in the contact section.',
-  },
-  {
-    terms: ['certificate', 'certification', 'course'],
-    answer: 'His certifications include Full Stack MERN Development from Error Makes Clever Academy (2024), Relational Database Management System from NPTEL (2024), and Prompt Engineering from Error Makes Clever Academy (2026).',
-  },
-  {
-    terms: ['hobby', 'interest'],
-    answer: 'Srinivasan is interested in web development, UI design, open source, and modern frontend technologies. His hobbies include reading, documentaries, basketball, and learning new technologies.',
-  },
-  {
-    terms: ['who is', 'tell me about', 'introduce', 'yourself', 'background'],
-    answer: 'I’m Srinivasan B, a Full Stack Developer based in Coimbatore. I build modern, responsive web applications with React, Next.js, Node.js, Express, and MongoDB.',
-  },
-];
-
-const suggestedQuestions = [
-  'Why should we hire Srinivasan?',
+const suggestions = [
+  'Why hire Srinivasan?',
+  'Which projects use PostgreSQL?',
+  'How does the expense tracker work?',
   'What skills does he have?',
-  'Tell me about his projects',
-  'What is his experience?',
-  'What is his education?',
+  'Where did he study?',
+  'Show me his résumé',
 ];
 
-const welcomeMessage = {
-  role: 'bot',
-  text: 'Hi! 👋 I’m Srinivasan’s AI assistant. Ask me anything about his work, skills, projects, or experience.',
-};
-
-function answerQuestion(question) {
-  const normalized = question.toLowerCase();
-  const match = profileAnswers.find((item) => item.terms.some((term) => normalized.includes(term)));
-  return match?.answer || 'I can only answer questions about Srinivasan’s portfolio—his background, skills, experience, education, projects, certifications, or contact details.';
-}
-
-export default function PortfolioChatbot() {
-  const [isOpen, setIsOpen] = useState(false);
+export default function PortfolioChatbot({ inline = false } = {}) {
   const [question, setQuestion] = useState('');
-  const [messages, setMessages] = useState([welcomeMessage]);
-  const messagesEndRef = useRef(null);
+  const [messages, setMessages] = useState([]);
+  const [pending, setPending] = useState(false);
+  const [error, setError] = useState('');
+  const dialog = useRef(null);
+  const input = useRef(null);
+  const log = useRef(null);
+  const request = useRef(null);
 
+  useEffect(() => () => request.current?.abort(), []);
   useEffect(() => {
-    const container = messagesEndRef.current?.parentElement;
-    if (container) container.scrollTop = container.scrollHeight;
-  }, [messages, isOpen]);
+    if (log.current) log.current.scrollTop = log.current.scrollHeight;
+  }, [messages, pending, error]);
 
-  function handleSubmit(event) {
-    event.preventDefault();
-    const trimmedQuestion = question.trim();
-    if (!trimmedQuestion) return;
-
-    setMessages((current) => [
-      ...current,
-      { role: 'user', text: trimmedQuestion },
-      { role: 'bot', text: answerQuestion(trimmedQuestion) },
-    ]);
+  function reset() {
+    request.current?.abort();
+    request.current = null;
+    setMessages([]);
+    setError('');
+    setPending(false);
     setQuestion('');
+    input.current?.focus();
   }
 
-  function askSuggestedQuestion(suggestedQuestion) {
-    setMessages((current) => [
-      ...current,
-      { role: 'user', text: suggestedQuestion },
-      { role: 'bot', text: answerQuestion(suggestedQuestion) },
-    ]);
-  }
-
-  function showQuickQuestions() {
-    setMessages([welcomeMessage]);
-    setQuestion('');
+  async function ask(raw) {
+    const prompt = raw.trim();
+    if (!prompt || request.current) return;
+    const last = messages.at(-1);
+    const previous = last?.sources.length === 1 ? last.sources[0].id : undefined;
+    const controller = new AbortController();
+    request.current = controller;
+    setPending(true);
+    setError('');
+    setQuestion(prompt);
+    input.current?.focus();
+    try {
+      const response = await fetch('/api/assistant', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ question: prompt, previous }),
+        signal: AbortSignal.any([controller.signal, AbortSignal.timeout(15000)]),
+      });
+      if (!response.ok) throw new Error('Request failed');
+      const answer = await response.json();
+      if (controller.signal.aborted) return;
+      setMessages(history => [...history.slice(-11), { prompt, ...answer }]);
+      setQuestion('');
+    } catch {
+      if (!controller.signal.aborted) setError('Couldn’t reach SB.AI. Send your question again.');
+    } finally {
+      if (request.current === controller) {
+        request.current = null;
+        setPending(false);
+      }
+    }
   }
 
   return (
-    <div className="fixed bottom-5 right-5 z-50 sm:bottom-6 sm:right-6">
-      {isOpen && (
-        <section id="portfolio-chat" className="mb-3 flex h-[min(29rem,calc(100vh-6.75rem))] w-[calc(100vw-2rem)] max-w-[26rem] flex-col overflow-hidden rounded-[24px] border border-cyan-300/25 bg-[#070d20]/[0.98] shadow-[0_20px_60px_rgba(0,0,0,0.52)] backdrop-blur-xl" aria-label="Portfolio assistant">
-          <header className="flex items-center justify-between border-b border-cyan-200/15 bg-gradient-to-br from-[#102447] via-[#0c1931] to-[#10112e] px-4 py-3.5">
-            <div className="flex items-center gap-3">
-              <span className="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-cyan-300 to-[#c9b38c] text-lg text-[#07132c] shadow-[0_0_20px_rgba(34,211,238,0.5)]"><FaRobot /></span>
-              <div>
-                <h2 className="text-base font-bold tracking-tight text-white">Ask Srinivasan&apos;s AI</h2>
-                <p className="mt-0.5 flex items-center gap-1.5 text-xs text-emerald-400"><span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.9)]" />online · knows his work</p>
-              </div>
-            </div>
-            <button type="button" onClick={() => setIsOpen(false)} className="rounded-lg p-2 text-[#a6a39b] transition hover:bg-white/10 hover:text-white" aria-label="Close chat"><FaTimes /></button>
+    <>
+      <button type="button" className={styles.launcher} data-inline={inline} aria-haspopup="dialog" aria-label="Open portfolio assistant SB.AI"
+        onClick={() => { dialog.current.showModal(); input.current.focus(); }}>
+        <Sparkles size={18} aria-hidden="true" /> SB.AI
+      </button>
+      <dialog ref={dialog} className={styles.panel} aria-labelledby="assistant-title"
+        onClick={event => { if (event.target === dialog.current) dialog.current.close(); }}>
+        <div className={styles.inner}>
+          <header className={styles.bar}>
+            <Sparkles size={20} aria-hidden="true" />
+            <h2 id="assistant-title">SB.AI</h2>
+            <button type="button" onClick={reset} aria-label="Start a new conversation" title="Start over"><RotateCcw size={17} /></button>
+            <button type="button" onClick={() => dialog.current.close()} aria-label="Close chat"><X size={21} /></button>
           </header>
-          <div className="flex-1 space-y-3 overflow-y-auto px-4 py-4">
-            {messages.map((message, index) => (
-              <div key={`${message.role}-${index}`} className={`max-w-[92%] rounded-2xl px-3.5 py-2.5 text-sm leading-5 ${message.role === 'user' ? 'ml-auto rounded-br-md bg-gradient-to-r from-[#c9b38c] to-[#c9b38c] text-white shadow-lg shadow-cyan-950/50' : 'rounded-bl-md border border-[#2a3b62] bg-[#151b30] text-[#e6e0d4]'}`}>
-                {message.text}
-              </div>
-            ))}
-            {messages.length === 1 && (
-              <div className="flex flex-wrap gap-2 pt-10">
-                {suggestedQuestions.map((suggestedQuestion) => (
-                  <button key={suggestedQuestion} type="button" onClick={() => askSuggestedQuestion(suggestedQuestion)} className="rounded-full border border-[#c9b38c]/55 bg-[#c9b38c]/[0.07] px-3 py-1.5 text-left text-xs text-cyan-100 transition hover:border-cyan-300 hover:bg-[#c9b38c]/15">
-                    {suggestedQuestion}
+          <div ref={log} className={styles.log} role="log" aria-label="Conversation" tabIndex={0}>
+            {!messages.length && !pending && (
+              <div className={styles.intro}>
+                <h3>Ask about<br />Srinivasan’s work.</h3>
+                <p>Explore projects, skills and experience with links to the original sources.</p>
+                {suggestions.map(prompt => (
+                  <button key={prompt} type="button" onClick={() => ask(prompt)}>
+                    {prompt}<ArrowUpRight size={16} aria-hidden="true" />
                   </button>
                 ))}
               </div>
             )}
-            {messages.length > 1 && (
-              <button type="button" onClick={showQuickQuestions} className="rounded-full border border-[#c9b38c]/45 bg-[#c9b38c]/[0.07] px-3 py-1.5 text-xs text-cyan-100 transition hover:border-cyan-300 hover:bg-[#c9b38c]/15">
-                ↺ Back to quick questions
-              </button>
-            )}
-            <div ref={messagesEndRef} />
+            {messages.map(({ prompt, text, sources, mode }, index) => (
+              <div key={index} className={styles.turn}>
+                <p className={styles.question}>{prompt}</p>
+                <span className={styles.mode}>{mode === 'generated' ? 'SB.AI · Generated' : 'SB.AI · Portfolio search'}</span>
+                <p className={styles.answer}>{text}</p>
+                {sources.length > 0 && <ul aria-label="Sources" className={styles.sources}>
+                  {sources.map(source => <li key={source.id}>
+                    <a href={source.href} onClick={() => dialog.current.close()}>
+                      {source.label}<ArrowUpRight size={14} aria-hidden="true" />
+                    </a>
+                  </li>)}
+                </ul>}
+              </div>
+            ))}
+            {pending && <p role="status">Searching the portfolio…</p>}
+            {error && <p role="alert">{error}</p>}
           </div>
-          <form onSubmit={handleSubmit} className="flex gap-2.5 border-t border-cyan-200/10 px-4 py-3">
-            <label className="sr-only" htmlFor="portfolio-question">Ask a portfolio question</label>
-            <input id="portfolio-question" value={question} onChange={(event) => setQuestion(event.target.value)} placeholder="Ask about projects, skills, work..." className="min-w-0 flex-1 rounded-xl border border-[#34466e] bg-[#11172c] px-3.5 py-2.5 text-sm text-white outline-none placeholder:text-slate-500 focus:border-[#c9b38c] focus:ring-2 focus:ring-cyan-400/15" />
-            <button type="submit" className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-cyan-300 to-[#c9b38c] text-[#06142d] shadow-lg shadow-cyan-900/40 transition hover:scale-105 hover:from-cyan-200 hover:to-[#c9b38c]" aria-label="Send question"><FaPaperPlane className="text-sm" /></button>
+          <form className={styles.form} onSubmit={event => { event.preventDefault(); ask(question); }}>
+            <input ref={input} aria-label="Ask a portfolio question" placeholder="Ask about a project or skill…"
+              maxLength={500} required readOnly={pending} autoComplete="off" value={question}
+              onChange={event => setQuestion(event.target.value)} />
+            <button type="submit" aria-label="Send question" disabled={pending || !question.trim()}><ArrowUp size={20} /></button>
           </form>
-        </section>
-      )}
-      <button type="button" onClick={() => setIsOpen((current) => !current)} className="portfolio-ai-launcher group grid h-[4.25rem] w-[4.25rem] place-items-center rounded-full border border-cyan-300/45 bg-[#0c1830]/95 text-2xl text-cyan-100 shadow-[0_12px_30px_rgba(8,145,178,0.28)] backdrop-blur-md transition hover:scale-110 hover:border-cyan-200 hover:bg-[#122242] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300" aria-expanded={isOpen} aria-controls="portfolio-chat" aria-label={isOpen ? 'Close portfolio assistant' : 'Open portfolio assistant'} title={isOpen ? 'Close AI assistant' : 'Ask Srinivasan’s AI'}>
-        {!isOpen && <span aria-hidden="true" className="portfolio-ai-greeting">Hi, welcome! 👋</span>}
-        <span className="portfolio-ai-launcher__icon grid h-11 w-11 place-items-center rounded-2xl bg-[#c9b38c]/15 text-[#c9b38c] transition group-hover:bg-cyan-300 group-hover:text-[#06142d]"><FaRobot /></span>
-      </button>
-    </div>
+        </div>
+      </dialog>
+    </>
   );
 }

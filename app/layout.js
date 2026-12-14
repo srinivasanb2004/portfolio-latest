@@ -1,5 +1,4 @@
-import TechInteractions from '@/components/TechInteractions';
-import InteractiveBackground from '@/components/InteractiveBackground';
+import { siteUrl } from '@/lib/site';
 import './globals.css';
 import './light-theme.css';
 import './engineering.css';
@@ -7,11 +6,8 @@ import './machine-theme.css';
 import './portfolio-lab.css';
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/next';
-import Navbar from '@/components/Navbar';
-import ScrollProgress from '@/components/ScrollProgress';
 
 
-const siteUrl = 'https://portfolio-latest-mu-rose.vercel.app/';
 
 export const metadata = {
   metadataBase: new URL(siteUrl),
@@ -93,11 +89,6 @@ export default function RootLayout({ children }) {
         />
       </head>
       <body className="portfolio-theme dark-theme">
-        <a href="#home" className="skip-link">Skip to content</a>
-        <ScrollProgress />
-        <InteractiveBackground />
-        <TechInteractions />
-        <Navbar />
         {children}
         <Analytics />
         <SpeedInsights />

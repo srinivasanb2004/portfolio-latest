@@ -14,3 +14,7 @@ model Contact {
   message   String
   createdAt DateTime @default(now())
 }
+model SchoolDraftRevision {
+  revision Int @id
+  content Json
+}

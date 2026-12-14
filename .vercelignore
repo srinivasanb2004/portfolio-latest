@@ -1,0 +1,13 @@
+.env*
+.vercel
+.portfolio-drafts
+.theme-backups
+.agents
+.claude
+.windsurf
+.vscode
+.git
+.next
+node_modules
+*.tsbuildinfo
+*.pem
