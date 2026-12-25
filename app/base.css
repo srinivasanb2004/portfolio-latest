@@ -20,7 +20,8 @@ html[data-motion-paused=true] *::before,
 html[data-motion-paused=true] *::after { animation-play-state: paused !important; }
 @media (prefers-reduced-motion: reduce), (pointer: coarse), (max-width: 767px) {
   html { scroll-behavior: auto; }
-  .cinematic-section *, .cinematic-section *::before, .cinematic-section *::after { animation: none !important; }
+  .cinematic-section :not(.typed-line > span), .cinematic-section *::before,
+  .cinematic-section :not(.typed-line > span)::after { animation: none !important; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; }

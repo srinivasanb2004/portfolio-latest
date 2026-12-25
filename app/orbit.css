@@ -29,7 +29,7 @@
 .intro-base, .intro-base > *, .availability { display:flex; align-items:center; }
 .orbit-bar { height: var(--bar); justify-content: space-between; }
 .monogram { font-size: 32px; letter-spacing: -.085em; font-weight: 800; }
-.monogram span, .intro h1 span { color: var(--violet); }
+.monogram span, .intro h1 .typed-line > :last-child { color: var(--violet); }
 .orbit-bar nav { gap: clamp(12px, 1.35vw, 24px); font-size: 14px; color: var(--muted); }
 .orbit-bar nav a { position: relative; padding-block: 13px; }
 .orbit-bar nav a[aria-current], .orbit-bar nav a:hover, .intro-social a:hover, .intro-base > :hover { color: var(--ink); }
@@ -60,8 +60,38 @@
 .intro h1 { font-size: clamp(55px, 7.25vw, 109px); font-weight: 660; letter-spacing: -.058em; line-height: 1.06; margin-left: -.045em; }
 .intro-role {
   font-weight: 520; font-size: clamp(25px, 3.15vw, 48px); letter-spacing: -.05em;
-  background: linear-gradient(100deg,var(--violet) 14%,var(--ice) 94%); width: fit-content;
-  background-clip: text; color: transparent; margin-top: 6px;
+  width: fit-content; color: var(--ice); margin-top: 6px;
+}
+.intro-role .typed-line > span {
+  color: color-mix(in srgb, var(--ice) var(--tone), var(--violet));
+}
+/* Keep every glyph in flow so typing never moves the surrounding content. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .typed-line > span {
+    position: relative;
+    animation: type-letter 1ms step-end var(--at) backwards;
+  }
+  .typed-line > span::after {
+    content: '';
+    position: absolute;
+    left: calc(100% + .065em);
+    top: 50%;
+    translate: 0 -50%;
+    width: max(2px, .036em);
+    height: .82em;
+    background: var(--violet);
+    opacity: 0;
+    animation: type-caret var(--step) step-end var(--at);
+  }
+  .intro-role .typed-line > span::after { background: var(--ice); }
+  .intro-role .typed-line > :last-child::after { animation: blink-end 640ms step-end var(--at) 2; }
+  @keyframes blink-end { 0% { opacity: 1; } 50%, 100% { opacity: 0; } }
+  /* Finish the one-shot reveal even if the section observer hasn't loaded. */
+  #home .typed-line > span, #home .typed-line > span::after { animation-play-state: running !important; }
+  @keyframes type-letter { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes type-caret { from { opacity: 1; } to { opacity: 0; } }
+  html[data-motion-paused=true] .typed-line > span { opacity: 1 !important; }
+  html[data-motion-paused=true] .typed-line > span::after { display: none; }
 }
 .intro-summary { font-size: clamp(16px, 1.32vw, 20px); color: var(--muted); max-width: 47ch; line-height: 1.7; margin: 22px 0 32px; }
 .intro-actions { gap: 12px; flex-wrap: wrap; }
@@ -148,15 +178,10 @@
 /* Content stays readable without scroll timelines or JavaScript. */
 @media (min-width: 768px) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   html:not([data-motion-paused=true]) .orbit-bar nav a::after { transition: transform .24s; }
-  html:not([data-motion-paused=true]) .intro-role {
-    background-size: 150% 100%;
-    animation: spectrum 1.4s ease-out both;
-  }
   html:not([data-motion-paused=true]) .intro-actions,
   html:not([data-motion-paused=true]) .intro-social { animation: settle .55s ease-out both; }
   html:not([data-motion-paused=true]) .intro-social { animation-delay: .09s; }
   html:not([data-motion-paused=true]) .intro-base a:hover svg { animation: nudge .55s ease; }
-  @keyframes spectrum { from { background-position: 0% 50%; } to { background-position: 85% 50%; } }
   @keyframes settle { from { opacity: .6; transform: translateY(10px); } }
   @keyframes nudge { 50% { transform: translateY(5px); } }
 
