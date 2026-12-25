@@ -58,7 +58,7 @@ export default function ProjectsSection() {
           {Object.keys(featured).map(id => {
             const project = projects.find(item => item.id === id);
             return (
-              <div data-enter="" role="group" aria-labelledby={`title-${id}`} className={styles.card} id={`project-${id}`} key={id}>
+              <div data-enter="" data-glow-card="" role="group" aria-labelledby={`title-${id}`} className={styles.card} id={`project-${id}`} key={id}>
                 <Illustration id={id} />
                 <div className={styles.body}>
                   <p className={styles.kind}>{featured[id].label}</p>

@@ -38,23 +38,3 @@ export function MotionControl() {
     {reduced ? 'Reduced motion' : paused ? 'Resume motion' : 'Pause motion'}
   </button>;
 }
-
-// Track only the active control. The CSS transition smooths the short movement.
-export function HeroActions({ children }) {
-  function move(event) {
-    if (event.pointerType !== 'mouse' || document.documentElement.dataset.motionPaused === 'true') return;
-    const target = event.target.closest('a,button');
-    if (!target) return;
-    const { left, top, width, height } = target.getBoundingClientRect();
-    const x = (event.clientX - left - width / 2) * 0.06;
-    const y = (event.clientY - top - height / 2) * 0.12;
-    target.style.translate = `${x}px ${y}px`;
-  }
-
-  function reset(event) {
-    const target = event.target.closest('a,button');
-    if (target && (!(event.relatedTarget instanceof Node) || !target.contains(event.relatedTarget))) target.style.translate = '';
-  }
-
-  return <div className="intro-actions" onPointerMove={move} onPointerOut={reset}>{children}</div>;
-}

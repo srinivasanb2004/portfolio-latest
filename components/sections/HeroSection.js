@@ -1,7 +1,8 @@
 import { ArrowDown, ArrowUpRight, Download, MapPin } from 'lucide-react';
 import { FaGithub, FaLinkedinIn } from 'react-icons/fa';
+import CursorEffects from '../CursorEffects';
 import NeuralOrb from '../NeuralOrb';
-import { AskAI, MotionControl, HeroActions } from '../HeroControls';
+import { AskAI, MotionControl } from '../HeroControls';
 
 export default function HeroSection() {
   return (
@@ -12,11 +13,11 @@ export default function HeroSection() {
           <h1>Srinivasan B<span>.</span></h1>
           <p className="intro-role">Full Stack &amp; AI Developer</p>
           <p className="intro-summary">I build web apps for digital gold platforms and use AI to turn receipts and documents into structured data.</p>
-          <HeroActions>
+          <div className="intro-actions">
             <a href="#projects">Explore my work <ArrowUpRight size={18} /></a>
             <a href="/Srinivasan_Resume.pdf" download>Resume <Download size={16} /></a>
             <AskAI />
-          </HeroActions>
+          </div>
           <div className="intro-social">
             <a href="https://github.com/Srinivasanb2004" aria-label="GitHub" target="_blank" rel="noreferrer"><FaGithub /></a>
             <a href="https://www.linkedin.com/in/srinivasan2004/" aria-label="LinkedIn" target="_blank" rel="noreferrer"><FaLinkedinIn /></a>
@@ -28,6 +29,7 @@ export default function HeroSection() {
       <div className="intro-base">
         <a href="#about"><ArrowDown size={16} /> Scroll to explore</a>
         <MotionControl />
+        <CursorEffects />
       </div>
     </div>
   );
