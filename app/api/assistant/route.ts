@@ -1,3 +1,4 @@
+import { documents, findSection } from '@/lib/assistant/documents';
 import { localAnswer, retrieve } from '@/lib/assistant/knowledge';
 import { generate, generationEnabled, semanticSearch, vectorEnabled } from '@/lib/assistant/provider';
 
@@ -41,11 +42,23 @@ export async function POST(request: Request) {
     return Response.json({ error: 'Enter a question of up to 500 characters.' }, { status: 400 });
   }
 
-  const local = retrieve(question, body.previous);
+  const doc = documents.find(item => item.id === body.document);
+  if (body.document !== undefined && !doc) {
+    return Response.json({ error: 'Unknown document.' }, { status: 400 });
+  }
+  const match = doc && findSection(doc.id, question);
+  const local = doc
+    ? match ? [{
+        id: doc.id, label: doc.name + ' · ' + match.title, href: '/#study-' + doc.id,
+        text: match.title + ' — ' + match.text, keywords: '',
+      }] : []
+    : retrieve(question, body.previous);
   let sources = local;
-  let text = localAnswer(local, question);
+  let text = doc
+    ? match?.text ?? 'No matching passage. Try a phrase from the selected study.'
+    : localAnswer(local, question);
   let mode = 'local';
-  if (generationEnabled && allowGeneration()) {
+  if (generationEnabled && (!doc || match) && allowGeneration()) {
     const signal = AbortSignal.any([request.signal, AbortSignal.timeout(9000)]);
     try {
       const context = vectorEnabled && !local.length
@@ -53,10 +66,10 @@ export async function POST(request: Request) {
         : local;
       if (context.length) {
         const answer = await generate(question, context, signal);
-        if (answer === 'UNKNOWN') {
+        if (answer === 'UNKNOWN' && !doc) {
           sources = [];
           text = localAnswer([], question);
-        } else {
+        } else if (answer !== 'UNKNOWN') {
           text = answer;
           sources = context;
           mode = 'generated';
@@ -67,7 +80,7 @@ export async function POST(request: Request) {
     }
   }
   return Response.json({
-    text, mode,
+    text, mode, section: match?.index,
     sources: sources.map(({ id, label, href }) => ({ id, label, href })),
   }, { headers: { 'Cache-Control': 'no-store' } });
 }

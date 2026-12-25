@@ -1,0 +1,41 @@
+.layout { display: grid; grid-template-columns: 4fr 6fr; gap: 6%; align-items: center; }
+.layout > div { min-width: 0; }
+.layout code, .window, .shortcuts button { font-family: ui-monospace, Consolas, monospace; }
+.layout code { color: var(--ice); font-size: .92em; white-space: nowrap; }
+.layout button { cursor: pointer; }
+.layout :is(button, a, input, [tabindex]):focus-visible { outline: 2px solid var(--ice); outline-offset: 2px; }
+.shortcuts, .bar, .prompt, .entry button, .window button { display: flex; align-items: center; gap: 10px; }
+.shortcuts { flex-wrap: wrap; margin-top: 25px; gap: 8px; }
+.shortcuts button {
+  min-height: 42px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--rim);
+  color: var(--violet); background: var(--v3-panel); font-size: 14px;
+}
+.shortcuts button:hover { border-color: var(--violet); }
+.window { border: 1px solid var(--rim); border-radius: 20px; background: var(--v3-panel); font-size: 14px; }
+.bar, .prompt { padding: 8px 20px; color: var(--ice); }
+.bar { border-bottom: 1px solid var(--rim); }
+.window button { min-height: 42px; min-width: 42px; justify-content: center; }
+.bar button { margin-left: auto; color: var(--muted); }
+.bar button:hover { color: var(--ink); }
+.log {
+  padding: 24px; height: clamp(260px, 34vh, 370px); overflow: auto;
+  background: var(--sky); white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.7;
+  scrollbar-width: thin; scrollbar-color: var(--violet) transparent;
+}
+.entry + .entry { margin-top: 20px; }
+.entry p:first-child { color: var(--ice); margin-bottom: 6px; }
+.window .entry a, .entry button { margin-top: 4px; min-height: 36px; color: var(--violet); }
+.prompt { border-top: 1px solid var(--rim); gap: 14px; }
+.prompt input { min-width: 0; width: 100%; font-size: 16px; min-height: 42px; color: var(--ink); }
+.prompt input::placeholder { color: var(--muted); }
+.prompt button { border-radius: 12px; background: var(--violet); color: var(--sky); }
+.prompt button:disabled { background: var(--rim); color: var(--muted); cursor: default; }
+.hint { padding: 6px 20px 18px; color: var(--muted); font-size: 12px; line-height: 1.6; }
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 100%; gap: 28px; }
+  .layout h2 { font-size: clamp(32px, 6vw, 46px); }
+  .bar, .prompt { padding: 6px 12px; }
+  .log { padding: 16px; font-size: 13px; }
+  .hint { padding-inline: 14px; }
+  .shortcuts button { padding-inline: 11px; }
+}

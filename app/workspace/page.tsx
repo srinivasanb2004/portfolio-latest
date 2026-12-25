@@ -14,7 +14,7 @@ export default async function Workspace() {
     <h2>Architecture studies</h2>
     <ul>{projectStories.map(project => <li key={project.id}>
       <h3>{project.name}</h3><p>{project.scope}</p>
-      <a href={'/#architecture-' + project.id}>Inspect architecture</a> · <a href={project.repo}>Source repository</a>
+      <a href={'/#architecture-' + project.id}>Inspect architecture</a> {project.repo && <>· <a href={project.repo}>Source repository</a></>}
     </li>)}</ul>
     <form action={signOut}><button>Sign out</button></form>
   </main>;

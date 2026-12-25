@@ -11,8 +11,8 @@ export default function CaseContent({ story }: { story: (typeof projectStories)[
       <h1>{story.title}</h1>
       <p className={styles.description}>{story.summary}</p>
       <div className={styles.actions}>
-        <a className={styles.primary} href={story.demo} target="_blank" rel="noreferrer">Open demo ↗</a>
-        <a className={styles.secondary} href={story.repo} target="_blank" rel="noreferrer">View source ↗</a>
+        <a className={styles.primary} href={story.demo} target="_blank" rel="noreferrer">{story.repo ? 'Open demo' : 'Visit storefront'} ↗</a>
+        {story.repo && <a className={styles.secondary} href={story.repo} target="_blank" rel="noreferrer">View source ↗</a>}
       </div>
       <section className={styles.history}>
         <h2>The build</h2>

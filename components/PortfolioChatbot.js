@@ -7,10 +7,11 @@ import styles from './PortfolioChatbot.module.css';
 const suggestions = [
   'Why hire Srinivasan?',
   'Which projects use PostgreSQL?',
-  'How does the expense tracker work?',
+  'How does Wallet IQ read receipts?',
+  'What did he build for DigiGold?',
   'What skills does he have?',
   'Where did he study?',
-  'Show me his résumé',
+  'Show me his resume',
 ];
 
 export default function PortfolioChatbot({ inline = false } = {}) {
@@ -27,6 +28,15 @@ export default function PortfolioChatbot({ inline = false } = {}) {
   useEffect(() => {
     if (log.current) log.current.scrollTop = log.current.scrollHeight;
   }, [messages, pending, error]);
+
+  useEffect(() => {
+    const open = () => {
+      dialog.current.showModal();
+      input.current.focus();
+    };
+    window.addEventListener('open-assistant', open);
+    return () => window.removeEventListener('open-assistant', open);
+  }, []);
 
   function reset() {
     request.current?.abort();
@@ -90,7 +100,7 @@ export default function PortfolioChatbot({ inline = false } = {}) {
             {!messages.length && !pending && (
               <div className={styles.intro}>
                 <h3>Ask about<br />Srinivasan’s work.</h3>
-                <p>Explore projects, skills and experience with links to the original sources.</p>
+                <p>Ask about projects, skills or experience. Answers link to the relevant portfolio section.</p>
                 {suggestions.map(prompt => (
                   <button key={prompt} type="button" onClick={() => ask(prompt)}>
                     {prompt}<ArrowUpRight size={16} aria-hidden="true" />

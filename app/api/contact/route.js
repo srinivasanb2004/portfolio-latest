@@ -1,84 +1,41 @@
 import { Resend } from 'resend';
 
-// Where contact-form submissions should be delivered.
-const TO_EMAIL = process.env.CONTACT_TO_EMAIL || 'bsrinivasan2004@gmail.com';
+const recipient = process.env.CONTACT_TO_EMAIL || 'bsrinivasan2004@gmail.com';
 
-// Very small helper to avoid obviously fake/empty submissions.
-function isValidEmail(email) {
-  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+function failure(message, status = 400) {
+  return Response.json({ success: false, message }, { status });
 }
 
 export async function POST(request) {
+  const body = await request.json().catch(() => null);
+  const field = key => typeof body?.[key] === 'string' ? body[key].trim() : '';
+  const name = field('name');
+  const email = field('email');
+  const message = field('message');
+
+  if (!name || !email || !message) return failure('Please fill in all fields.');
+  if (name.length > 100 || email.length > 254 || message.length > 4000 || /[\r\n]/.test(name)) {
+    return failure('Check the length of your name, email and message.');
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return failure('Please enter a valid email address.');
+  }
+
+  const unavailable = 'Message could not be sent right now. Please email me directly instead.';
+  if (!process.env.RESEND_API_KEY) return failure(unavailable, 503);
+
   try {
-    const body = await request.json();
-    const name = (body.name || '').trim();
-    const email = (body.email || '').trim();
-    const message = (body.message || '').trim();
-
-    if (!name || !email || !message) {
-      return Response.json(
-        { success: false, message: 'Please fill in all fields.' },
-        { status: 400 }
-      );
-    }
-
-    if (!isValidEmail(email)) {
-      return Response.json(
-        { success: false, message: 'Please enter a valid email address.' },
-        { status: 400 }
-      );
-    }
-
-    if (!process.env.RESEND_API_KEY) {
-      // Fail loudly in logs so the site owner notices misconfiguration,
-      // but keep the message to the visitor generic.
-      console.error(
-        'RESEND_API_KEY is not set. Contact form cannot send email.'
-      );
-      return Response.json(
-        {
-          success: false,
-          message:
-            'Message could not be sent right now. Please email me directly instead.',
-        },
-        { status: 500 }
-      );
-    }
-
     const resend = new Resend(process.env.RESEND_API_KEY);
-
-    await resend.emails.send({
-      // Resend's shared sandbox sender. Once you verify your own domain
-      // in Resend, replace this with e.g. 'Portfolio <contact@yourdomain.com>'.
-      from: 'Portfolio Contact <onboarding@resend.dev>',
-      to: TO_EMAIL,
+    const { data, error } = await resend.emails.send({
+      from: process.env.CONTACT_FROM_EMAIL?.trim() || 'Portfolio Contact <onboarding@resend.dev>',
+      to: recipient,
       replyTo: email,
       subject: `New portfolio message from ${name}`,
       text: `From: ${name} <${email}>\n\n${message}`,
-      html: `
-        <div style="font-family: sans-serif; line-height: 1.6;">
-          <h2>New message from your portfolio</h2>
-          <p><strong>Name:</strong> ${name}</p>
-          <p><strong>Email:</strong> ${email}</p>
-          <p><strong>Message:</strong></p>
-          <p style="white-space: pre-wrap;">${message}</p>
-        </div>
-      `,
     });
-
-    return Response.json({
-      success: true,
-      message: 'Message sent successfully! I will get back to you soon.',
-    });
-  } catch (err) {
-    console.error('Contact form error:', err);
-    return Response.json(
-      {
-        success: false,
-        message:
-          'Something went wrong sending your message. Please email me directly instead.',
-      },
-      { status: 500 }
-    );
+    if (error || !data?.id) return failure(unavailable, 502);
+    return Response.json({ success: true, message: 'Thanks for getting in touch. Your message was sent.' });
+  } catch {
+    return failure(unavailable, 502);
   }
 }

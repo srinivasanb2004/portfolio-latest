@@ -17,7 +17,7 @@ const projectNotes: Passage[] = projects.map(project => {
   return {
     id: project.id,
     label: story?.name ?? project.title,
-    href: story ? '/v3-preview/work/' + story.id : '/#project-' + project.id,
+    href: story ? '/#study-' + story.id : '/#project-' + project.id,
     keywords: [project.id, project.title, ...project.tech, ...(story?.layers ?? [])].join(' '),
     text: [project.description, 'Built with ' + project.tech.join(', ') + '.', ...notes].join(' '),
   };
@@ -26,9 +26,14 @@ const projectNotes: Passage[] = projects.map(project => {
 export const passages: Passage[] = [
   ...projectNotes,
   {
+    id: 'lab', label: 'AI Lab', href: '/#ai-lab',
+    keywords: 'playground demos',
+    text: 'Try document search, receipt recognition, text summarization or project matching in the AI Lab.',
+  },
+  {
     id: 'profile', label: 'About Srinivasan', href: '/#about',
     keywords: 'who is srinivasan introduce yourself bio background about profile',
-    text: 'Srinivasan B is a full stack developer based in Coimbatore, India. He builds web applications with React, Next.js, Node.js, Express and MongoDB.',
+    text: 'Srinivasan B is a full stack and AI developer in Coimbatore, India. He works on DigiGold storefronts and admin tools at Twenty4 and built Wallet IQ to extract and categorize expenses from receipts.',
   },
   {
     id: 'hiring', label: 'Professional experience', href: '/#experience',
@@ -130,7 +135,8 @@ export function retrieve(question: string, previous?: string) {
     return [...names].some(name => !['ai', 'app', 'your', 'clone', 'management'].includes(name) && query.has(name));
   });
   if (named.length) return named;
-  if (has('ocr', 'openai') || (has('ai') && has('project'))) return matches('expenses');
+  if (has('ocr', 'openai', 'receipt', 'receipts') || (has('ai') && has('project'))) return matches('expenses');
+  if (has('playground') || (has('ai') && has('lab'))) return matches('lab');
   if (has('bulk')) return matches('mail');
   if (has('knowillence', 'swiggy', 'hrh')) return matches('internships');
   if (has('resume', 'cv') && !has('education', 'project', 'award', 'language', 'experience')) return matches('resume');
@@ -179,6 +185,7 @@ export function localAnswer(sources: Passage[], question: string) {
   if (!project) return source.text;
   const story = projectStories.find(item => item.id === source.id);
   if (/stack|technolog|tools|built with/i.test(question)) return project.title + ' uses ' + project.tech.join(', ') + '.';
+  if (story && /contribution|did he|did you|responsibilit/i.test(question)) return story.scope;
   if (story && /flow|process|request|architecture|how|more|work/i.test(question)) {
     return story.flow.join(' → ') + '\n\n' + story.details.join(' ');
   }

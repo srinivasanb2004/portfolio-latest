@@ -114,13 +114,13 @@ npm start
 
 ## 🌍 Deployment
 
-This project is deployed on **Vercel**.
+Run `npm ci` on a fresh checkout and `npm run verify` before release. This runs ESLint, builds the app and starts a temporary production server on loopback. To repeat the checks on an existing build, run `npm run test:production`. Neither command applies migrations or sends email.
 
-To deploy your own version:
+The checks cover the homepage, recruiter view, local links, résumé, metadata, share card, 404 recovery and invalid contact requests. They count gzip-compressed JavaScript and CSS referenced in each page's initial HTML. Review the budgets in `scripts/check-production.mjs` when the UI changes. For real device performance, check Speed Insights after release.
 
-1. Push the project to GitHub.
-2. Import the repository in **Vercel**.
-3. Click **Deploy**.
+1. Keep environment files private. Set `DATABASE_URL` and `PORTFOLIO_OWNER_KEY` (64 hexadecimal characters) in Vercel Production. Confirm the target database and review pending migrations. The production build command in `vercel.json` automatically runs Prisma migrate deploy after building. Preview builds skip this step.
+2. For contact delivery, set `RESEND_API_KEY`, `CONTACT_FROM_EMAIL` (a verified sender) and `CONTACT_TO_EMAIL` (your inbox). Without a sender override the app uses the Resend test sender. Test delivery to your inbox before sharing the link.
+3. Check the canonical domain in `lib/site.ts`. On a preview, check the mobile menu, theme, project links, résumé, keyboard navigation and SB.AI. See below for optional AI settings.
 
 ---
 

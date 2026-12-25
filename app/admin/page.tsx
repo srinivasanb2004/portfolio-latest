@@ -27,7 +27,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
     <ul>{projects.map(project => <li key={project.id}>
       <h3>{project.title}</h3>
       <p>{project.tech.join(' / ')}</p>
-      <a href={project.demo}>Review demo</a> · <a href={project.github}>Review source</a>
+      <a href={project.demo}>Review demo</a> {project.github && <>· <a href={project.github}>Review source</a></>}
     </li>)}</ul>
     <form action={signOut}><button>Sign out</button></form>
   </main>;

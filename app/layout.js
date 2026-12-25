@@ -1,25 +1,24 @@
 import { siteUrl } from '@/lib/site';
-import './globals.css';
-import './light-theme.css';
-import './engineering.css';
-import './machine-theme.css';
-import './portfolio-lab.css';
+import './base.css';
+import './orbit.css';
+import localFont from 'next/font/local';
+
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 
-
+const geist = localFont({ src: '../node_modules/next/dist/next-devtools/server/font/geist-latin.woff2', weight: '100 900' });
 
 export const metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: 'Srinivasan B | Full Stack Developer',
+    default: 'Srinivasan B | Full Stack & AI Developer',
     template: '%s | Srinivasan B',
   },
   description:
-    'Portfolio of Srinivasan B, a Full Stack Developer specializing in React, Next.js, Node.js, Express and MongoDB. Explore projects, skills and experience.',
+    'Portfolio of Srinivasan B, a Full Stack & AI Developer specializing in React, Next.js, Node.js and AI integrations. Explore projects, skills and experience.',
   keywords: [
     'Srinivasan B',
-    'Full Stack Developer',
+    'Full Stack & AI Developer',
     'MERN Developer',
     'Next.js Developer',
     'React Developer',
@@ -28,67 +27,16 @@ export const metadata = {
   ],
   authors: [{ name: 'Srinivasan B' }],
   creator: 'Srinivasan B',
-  icons: {
-    icon: '/favicon.ico',
-  },
-  openGraph: {
-    type: 'website',
-    url: siteUrl,
-    title: 'Srinivasan B | Full Stack Developer',
-    description:
-      'Portfolio of Srinivasan B, a Full Stack Developer specializing in React, Next.js, Node.js, Express and MongoDB.',
-    siteName: 'Srinivasan B Portfolio',
-    images: [
-      {
-        url: '/me.jpg',
-        width: 1200,
-        height: 630,
-        alt: 'Srinivasan B - Full Stack Developer',
-      },
-    ],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Srinivasan B | Full Stack Developer',
-    description:
-      'Portfolio of Srinivasan B, a Full Stack Developer specializing in React, Next.js, Node.js, Express and MongoDB.',
-    images: ['/me.jpg'],
-  },
   robots: {
     index: true,
     follow: true,
   },
 };
 
-const personJsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: 'Srinivasan B',
-  url: siteUrl,
-  jobTitle: 'Full Stack Developer',
-  email: 'bsrinivasan2004@gmail.com',
-  address: {
-    '@type': 'PostalAddress',
-    addressLocality: 'Coimbatore',
-    addressRegion: 'Tamil Nadu',
-    addressCountry: 'IN',
-  },
-  sameAs: [
-    'https://www.linkedin.com/in/srinivasan2004/',
-    'https://github.com/Srinivasanb2004',
-  ],
-};
-
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
-      <head>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
-        />
-      </head>
-      <body className="portfolio-theme dark-theme">
+    <html lang="en" data-scroll-behavior="smooth">
+      <body className={`portfolio-theme dark-theme ${geist.className}`}>
         {children}
         <Analytics />
         <SpeedInsights />

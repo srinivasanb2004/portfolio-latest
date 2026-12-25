@@ -6,7 +6,7 @@ import styles from './experience.module.css';
 
 const modes = [
   ['Cinematic', '/v3-preview'],
-  ['Recruiter', '/v3-preview/recruiter'],
+  ['Recruiter', '/recruiter'],
   ['Developer', '/v3-preview/developer'],
   ['Terminal', '/v3-preview/terminal'],
 ];

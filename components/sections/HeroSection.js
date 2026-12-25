@@ -1,28 +1,34 @@
-import TypedHeroHeading from '@/components/TypedHeroHeading';
-import MachineCore from '@/components/MachineCore';
-import Image from 'next/image';
-import { ArrowDown, ArrowUpRight } from 'lucide-react';
-import Reveal from '@/components/Reveal';
+import { ArrowDown, ArrowUpRight, Download, MapPin } from 'lucide-react';
+import { FaGithub, FaLinkedinIn } from 'react-icons/fa';
+import NeuralOrb from '../NeuralOrb';
+import { AskAI, MotionControl, HeroActions } from '../HeroControls';
 
 export default function HeroSection() {
   return (
-    <section className="hero-stage">
-      <div className="hero-orbit" aria-hidden="true"><i /><i /><i /></div>
-      <div className="hero-topline"><span>FULL STACK DEVELOPER / DIGITAL SYSTEMS</span><span>BASED IN COIMBATORE, INDIA</span></div>
-      <div className="hero-composition">
-        <div className="hero-copy">
-          <Reveal><p className="eyebrow"><span className="status-dot" /> AVAILABLE FOR OPPORTUNITIES</p></Reveal>
-          <TypedHeroHeading />
-          <Reveal delay={0.24}><p className="hero-intro">I’m Srinivasan B. A full stack developer turning complex ideas into intuitive digital experiences.</p></Reveal>
-          <p className="hero-skill-summary">React · Next.js · Node.js · MongoDB</p>
-          <Reveal delay={0.36} className="hero-actions"><a className="lux-button" href="#projects">View projects <ArrowUpRight size={18} /></a><a className="text-link" href="/Srinivasan_Resume.pdf" download>Download résumé <ArrowDown size={17} /></a><a className="text-link" href="#contact">Contact me <ArrowUpRight size={17} /></a></Reveal>
+    <div className="orbit-width intro">
+      <div className="intro-grid">
+        <div className="intro-text">
+          <p className="availability"><span />Available for opportunities</p>
+          <h1>Srinivasan B<span>.</span></h1>
+          <p className="intro-role">Full Stack &amp; AI Developer</p>
+          <p className="intro-summary">I build web apps for digital gold platforms and use AI to turn receipts and documents into structured data.</p>
+          <HeroActions>
+            <a href="#projects">Explore my work <ArrowUpRight size={18} /></a>
+            <a href="/Srinivasan_Resume.pdf" download>Resume <Download size={16} /></a>
+            <AskAI />
+          </HeroActions>
+          <div className="intro-social">
+            <a href="https://github.com/Srinivasanb2004" aria-label="GitHub" target="_blank" rel="noreferrer"><FaGithub /></a>
+            <a href="https://www.linkedin.com/in/srinivasan2004/" aria-label="LinkedIn" target="_blank" rel="noreferrer"><FaLinkedinIn /></a>
+            <span><MapPin size={15} /> Coimbatore, India</span>
+          </div>
         </div>
-        <Reveal delay={0.25} className="hero-machine">
-          <MachineCore />
-          <div className="developer-signature"><Image src="/me.jpg" alt="Srinivasan B" width={44} height={44} /><span><strong>Srinivasan B.</strong><small>Full Stack Developer · Coimbatore, India</small></span><span className="signature-mark">&lt;/&gt;</span></div>
-        </Reveal>
+        <NeuralOrb />
       </div>
-      <div className="hero-bottom"><a href="#about"><ArrowDown size={16} /> SCROLL TO DISCOVER</a><span>REACT / NEXT.JS / NODE.JS / MONGODB</span><span>PORTFOLIO — 2026</span></div>
-    </section>
+      <div className="intro-base">
+        <a href="#about"><ArrowDown size={16} /> Scroll to explore</a>
+        <MotionControl />
+      </div>
+    </div>
   );
 }

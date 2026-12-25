@@ -1,0 +1,115 @@
+.grid, .notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2vw, 32px); }
+.grid, .studies { margin-top: 42px; }
+.card, .body { display: flex; flex-direction: column; }
+.card { border-radius: 22px; overflow: hidden; border: 1px solid var(--rim); background: var(--v3-panel); }
+.card:target, .card:hover { border-color: var(--violet); }
+.art {
+  --accent: #f8cb78;
+  --haze: #8d5b26;
+  display: grid; place-items: center; min-height: 230px; padding: 32px 7%;
+  background: radial-gradient(ellipse at 70% 100%, var(--haze), transparent 75%), #16151e;
+  color: var(--accent);
+}
+.art[data-type="expenses"] { --accent: #c8b6ff; --haze: #7346be; }
+.art[data-type="school"] { --accent: #6ae1ef; --haze: #126886; }
+.screen {
+  width: min(100%, 298px); height: 164px; border-radius: 16px;
+  padding: 17px 20px; background: #0a0b16e0; border: 1px solid #ffffff30;
+  box-shadow: 0 16px 26px #0003; transform: rotate(-3deg);
+}
+.art[data-type="expenses"] .screen { transform: rotate(3deg); }
+.bar, .receipt, .receipt span, .register > div, .links, .stack, .flow, .flow li { display: flex; align-items: center; }
+.bar { gap: 9px; font-size: 14px; font-weight: 550; }
+.bar small { margin-left: auto; color: #bbbccf; font-size: 11px; }
+.screen strong { display: block; color: white; font-size: 27px; letter-spacing: -.04em; margin: 10px 0 4px; }
+.screen > svg { height: 47px; width: 100%; }
+.receipt { border-top: 1px dashed #ffffff33; margin-top: 12px; padding-top: 12px; font-size: 13px; justify-content: space-between; }
+.receipt span { gap: 4px; color: #8de9cd; }
+.register { margin-top: 12px; }
+.register > div { justify-content: space-between; height: 31px; font: 12px monospace; border-top: 1px solid #ffffff20; }
+.register svg { width: 16px; }
+.body { flex: 1; padding: clamp(18px, 2vw, 30px); }
+.body .kind { font-size: 13px; font-weight: 550; color: var(--ice); margin-bottom: 8px; }
+.body h3 { font-size: clamp(22px, 1.9vw, 31px); }
+.description, .row p, .notes p { font-size: 15px; color: var(--muted); line-height: 1.7; }
+.description { margin: 14px 0 24px; }
+.stack { margin-top: auto; flex-wrap: wrap; gap: 7px; }
+.stack span { padding: 4px 9px; font-size: 12px; border-radius: 8px; border: 1px solid var(--rim); }
+.links { gap: 8px 18px; flex-wrap: wrap; }
+.links a { font-size: 14px; margin-top: 12px; gap: 5px; }
+.links a:not(:first-child), .row .links a { color: var(--ink); }
+.links a[aria-label] { margin-left: auto; min-width: 32px; justify-content: center; }
+.more { margin: 56px 0 22px; }
+.row { display: grid; align-items: center; grid-template-columns: 1.15fr 1fr auto; gap: 5%; border-top: 1px solid var(--rim); padding: 24px 0; }
+.row h4 { font-size: 19px; letter-spacing: -.02em; font-weight: 550; margin-bottom: 4px; }
+.row .links a { margin-top: 0; }
+.row:target h4 { color: var(--ice); }
+.studies details { border-top: 1px solid var(--rim); }
+.studies details:last-child { border-bottom: 1px solid var(--rim); }
+.studies summary {
+  display: grid; grid-template-columns: 21% 1fr auto; align-items: center; gap: 16px;
+  padding: 25px 0; cursor: pointer; list-style: none; font-size: clamp(18px, 2vw, 27px);
+  font-weight: 550; letter-spacing: -.03em;
+}
+.studies summary::-webkit-details-marker { display: none; }
+.studies summary span { color: var(--violet); font-size: 16px; letter-spacing: 0; }
+.studies summary::after { content: '+'; font-size: 25px; color: var(--violet); }
+.studies details[open] summary::after { content: '−'; }
+.studies summary:hover { color: var(--ice); }
+.studies summary:focus-visible { outline: 2px solid var(--ice); outline-offset: 3px; }
+.study { scroll-margin-top: 98px; padding-bottom: 24px; }
+.notes { margin: 10px 0 26px; }
+.notes h3 { font-size: 17px; margin-bottom: 10px; letter-spacing: -.015em; }
+.flow { margin: 0 0 22px; border-radius: 16px; background: var(--v3-panel); border: 1px solid var(--rim); padding: 22px; gap: 18px; }
+.flow li { flex: 1; font-size: 15px; gap: 12px; }
+.flow span { color: var(--ice); font: 13px monospace; }
+.flow svg { color: var(--violet); margin-left: auto; flex-shrink: 0; }
+@media (max-width: 1060px) {
+  .grid { grid-template-columns: 1fr; }
+  .card { display: grid; grid-template-columns: 41% 1fr; }
+  .row { grid-template-columns: 1fr auto; gap: 8px 28px; }
+  .row .links { grid-column: 2; grid-row: 1 / 3; }
+}
+@media (max-width: 760px) {
+  .card { display: flex; }
+  .grid, .studies { margin-top: 28px; }
+  .links { gap: 0 13px; }
+  .row, .notes { grid-template-columns: 1fr; }
+  .row .links { grid-column: auto; grid-row: auto; }
+  .row p, .notes p { font-size: 14px; }
+  .studies summary { grid-template-columns: 1fr auto; gap: 6px 10px; padding: 18px 0; }
+  .studies summary span { grid-column: 1 / -1; font-size: 14px; }
+  .study { scroll-margin-top: 132px; }
+  .flow { align-items: stretch; flex-direction: column; gap: 14px; padding: 16px; }
+  .flow svg { transform: rotate(90deg); }
+  .links a[aria-label] { margin-left: 0; }
+}
+@media (max-width: 370px) {
+  .screen { padding-inline: 12px; }
+  .receipt { font-size: 11px; }
+  .links { gap: 0 9px; }
+}
+
+@media (prefers-reduced-motion: no-preference) and (pointer: fine) {
+  :global(html:not([data-motion-paused=true])) .screen {
+    transition: transform .42s cubic-bezier(.2,.8,.2,1);
+  }
+  :global(html:not([data-motion-paused=true])) .card:is(:hover, :focus-within) .screen {
+    transform: rotate(0) translateY(-5px) scale(1.035);
+  }
+  :global(html:not([data-motion-paused=true])) .card:is(:hover, :focus-within) .screen > svg path {
+    stroke-dasharray: 300;
+    animation: trace .7s ease-out;
+  }
+  :global(html:not([data-motion-paused=true])) .card:is(:hover, :focus-within) .receipt span,
+  :global(html:not([data-motion-paused=true])) .card:is(:hover, :focus-within) .register > div {
+    animation: confirm .32s ease-out backwards;
+  }
+  .card .register > div:nth-child(2) { animation-delay: .08s !important; }
+  .card .register > div:nth-child(3) { animation-delay: .16s !important; }
+  :global(html:not([data-motion-paused=true])) .studies details[open] .notes {
+    animation: confirm .3s ease-out;
+  }
+  @keyframes trace { from { stroke-dashoffset: 300; } }
+  @keyframes confirm { from { opacity: .45; transform: translateY(5px); } }
+}

@@ -1,7 +1,7 @@
+import LabSection from '@/components/sections/LabSection';
 import EngineeringSection from '@/components/sections/EngineeringSection';
 import CaseStudiesSection from '@/components/sections/CaseStudiesSection';
 import TerminalSection from '@/components/sections/TerminalSection';
-import CinematicScene from '@/components/CinematicScene';
 import HeroSection from '@/components/sections/HeroSection';
 import AboutSection from '@/components/sections/AboutSection';
 import SkillsSection from '@/components/sections/SkillsSection';
@@ -9,78 +9,91 @@ import ExperienceSection from '@/components/sections/ExperienceSection';
 import ProjectsSection from '@/components/sections/ProjectsSection';
 import ContactSection from '@/components/sections/ContactSection';
 import PortfolioChatbot from '@/components/PortfolioChatbot';
-import InteractiveBackground from '@/components/InteractiveBackground';
 import Navbar from '@/components/Navbar';
-import ScrollProgress from '@/components/ScrollProgress';
-import TechInteractions from '@/components/TechInteractions';
 
 import Footer from '@/components/Footer';
+import { publicMetadata, siteUrl } from '@/lib/site';
 
-export const metadata = { alternates: { canonical: '/' } };
+export const metadata = publicMetadata(
+  '/', 'Srinivasan B | Full Stack & AI Developer',
+  'Explore Srinivasan B’s DigiGold work, AI receipt recognition, interactive demos and full stack projects built with React, Next.js and PostgreSQL.',
+);
+
+const profile = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  url: siteUrl,
+  mainEntity: {
+    '@type': 'Person',
+    name: 'Srinivasan B',
+    url: siteUrl,
+    jobTitle: 'Full Stack & AI Developer',
+    email: 'bsrinivasan2004@gmail.com',
+    address: {
+      '@type': 'PostalAddress', addressLocality: 'Coimbatore',
+      addressRegion: 'Tamil Nadu', addressCountry: 'IN',
+    },
+    sameAs: ['https://www.linkedin.com/in/srinivasan2004/', 'https://github.com/Srinivasanb2004'],
+    knowsAbout: ['Next.js', 'React', 'Node.js', 'PostgreSQL', 'Optical character recognition'],
+  },
+};
 
 export default function Home() {
   return (
     <>
-      <a href="#home" className="skip-link">Skip to content</a>
-      <ScrollProgress />
-      <InteractiveBackground />
-      <TechInteractions />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(profile) }} />
+      <a href="#main-content" className="skip-link">Skip to content</a>
+      <div className="read-progress" aria-hidden="true" />
       <Navbar />
       <PortfolioContent />
+      <Footer />
+      <PortfolioChatbot />
     </>
   );
 }
 
 function PortfolioContent() {
   return (
-    <main className="relative isolate">
-      <section id="home" className="cinematic-section">
-        <CinematicScene chapter="01" label="Introduction" />
+    <main id="main-content" tabIndex={-1} className="relative isolate">
+      <section id="home" tabIndex={-1} className="cinematic-section">
         <HeroSection />
       </section>
 
-      <section id="about" className="cinematic-section">
-        <CinematicScene chapter="02" label="The person" />
+      <section id="about" tabIndex={-1} className="cinematic-section">
         <AboutSection />
       </section>
 
-      <section id="skills" className="cinematic-section">
-        <CinematicScene chapter="03" label="The toolkit" />
+      <section id="skills" tabIndex={-1} className="cinematic-section">
         <SkillsSection />
       </section>
 
-      <section id="engineering" className="cinematic-section">
-        <CinematicScene chapter="04" label="Engineering" />
+      <section id="engineering" tabIndex={-1} className="cinematic-section">
         <EngineeringSection />
       </section>
 
-      <section id="experience" className="cinematic-section">
-        <CinematicScene chapter="05" label="The journey" />
+      <section id="experience" tabIndex={-1} className="cinematic-section">
         <ExperienceSection />
       </section>
 
-      <section id="projects" className="cinematic-section">
-        <CinematicScene chapter="06" label="Selected work" />
+      <section id="projects" tabIndex={-1} className="cinematic-section">
         <ProjectsSection />
       </section>
 
-      <section id="case-studies" className="cinematic-section">
-        <CinematicScene chapter="07" label="Build notes" />
+      <section id="case-studies" tabIndex={-1} className="cinematic-section">
         <CaseStudiesSection />
       </section>
 
-      <section id="terminal" className="cinematic-section">
-        <CinematicScene chapter="08" label="Command line" />
+      <section id="ai-lab" tabIndex={-1} className="cinematic-section">
+        <LabSection />
+      </section>
+
+      <section id="terminal" tabIndex={-1} className="cinematic-section">
         <TerminalSection />
       </section>
 
-      <section id="contact" className="cinematic-section">
-        <CinematicScene chapter="09" label="Next chapter" />
+      <section id="contact" tabIndex={-1} className="cinematic-section">
         <ContactSection />
       </section>
-
-      <Footer/>
-      <PortfolioChatbot />
     </main>
   );
 }
