@@ -572,7 +572,7 @@ dd {
   height: auto;
   aspect-ratio: 895/905;
   object-fit: cover;
-  object-position: 85% center;
+  object-position: center;
 }
 @keyframes pan {
   to {

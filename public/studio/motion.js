@@ -181,24 +181,24 @@ import { arrange, drawStores } from './gallery.js';
     const { c, w } = frameCanvas(el);
     c.scale(w / 895, w / 895);
     c.textAlign = 'left';
-    const pulse = 0.91 + 0.08 * Math.sin(t / 140);
+    const pulse = reduceMotion ? 1 : 0.93 + 0.046 * Math.sin(t / 140) + 0.022 * Math.cos(t / 53);
     c.globalAlpha = pulse;
-    const beam = c.createLinearGradient(0, 735, 0, 360);
+    const beam = c.createLinearGradient(0, 550, 0, 366);
     beam.addColorStop(0, '#ff452e70');
     beam.addColorStop(1, '#ff452e05');
     c.fillStyle = beam;
     c.beginPath();
-    c.moveTo(614, 725);
-    c.lineTo(882, 703);
-    c.lineTo(883, 356);
-    c.lineTo(600, 356);
+    c.moveTo(564, 553);
+    c.lineTo(877, 541);
+    c.lineTo(859, 366);
+    c.lineTo(562, 366);
     c.fill();
     c.beginPath();
     c.save();
     c.translate(-21, 0);
-    c.globalAlpha = 0.98;
+    c.globalAlpha = 1;
     c.roundRect(578, 54, 306, 313, 16);
-    c.fillStyle = '#13070bfa';
+    c.fillStyle = 'rgba(18, 6, 10, ' + (0.80 * pulse) + ')';
     c.fill();
     c.strokeStyle = '#ff6a5f';
     c.lineWidth = 2;
@@ -222,21 +222,21 @@ import { arrange, drawStores } from './gallery.js';
     c.fillStyle = '#ff2a23';
     c.fillRect(595 + c.measureText(lines.at(-1)).width, 97 + (lines.length - 1) * 25, 8, 16);
     c.restore();
-    for (let k = 0; k < 14; k++) {
+    for (let k = 0; !reduceMotion && k < 14; k++) {
       const d = (k / 14 + t * 0.00022) % 1;
       c.fillStyle = 'rgba(255,196,173,' + (1 - d) + ')';
-      c.fillRect(631 + ((k * 67) % 232), 710 - d * 290, 4, 4);
+      c.fillRect(570 + ((k * 67) % 281), 541 - d * 168, 4, 4);
     }
     c.shadowBlur = 28;
     c.shadowColor = c.fillStyle = '#ff2a23';
     c.beginPath();
-    c.arc(715, 742, 31, 0, TAU);
+    c.arc(706, 704, 31, 0, TAU);
     c.fill();
     c.shadowBlur = 0;
     c.fillStyle = '#fff';
     c.font = '26px Anton';
     c.textAlign = 'center';
-    c.fillText('SB', 715, 753);
+    c.fillText('SB', 706, 715);
   }
   function disc(t) {
     const el = pick('#disc');
