@@ -769,6 +769,7 @@ blockquote {
   max-width: 760px;
   gap: 20px;
   margin: 36px auto 0;
+  scroll-margin-top: calc(min(6.9vw, 108px) + 56px);
 }
 #profiles > a {
   display: grid;
@@ -779,40 +780,38 @@ blockquote {
   font-size: 24px;
 }
 .icon {
-  background: currentColor;
+  fill: currentColor;
   display: block;
+  pointer-events: none;
   width: 23px;
   height: 23px;
-  mask: var(--mark) center/contain no-repeat;
 }
 .linkedin {
-  --mark: url(assets/linkedinin.svg);
   --brand: #0a66c2;
 }
 .github {
-  --mark: url(assets/github.svg);
   --brand: #f4efec;
   --markink: #111;
 }
 .email {
-  --mark: url(assets/google.svg);
   --brand: linear-gradient(45deg, #f9a03f, #e1306c 55%, #833ab4);
 }
 .whatsapp {
-  --mark: url(assets/whatsapp.svg);
   --brand: #25d366;
 }
 .round {
-  width: 54px;
-  aspect-ratio: 1;
+  --diameter: 54px;
+  width: var(--diameter);
+  height: var(--diameter);
   display: grid;
+  grid-template: 100% / 100%;
   place-items: center;
   border-radius: 50%;
   padding: 0;
   transition: transform 0.2s;
 }
 #profiles .round {
-  width: clamp(84px, 9vw, 124px);
+  --diameter: clamp(84px, 9vw, 124px);
   box-shadow:
     0 0 0 9px #ff2a2318,
     0 0 0 19px #ff2a230d,
@@ -820,8 +819,16 @@ blockquote {
     inset 0 1px 1px #fff9;
 }
 #profiles .icon {
-  width: 42%;
-  height: 42%;
+  width: 50%;
+  height: 50%;
+}
+#profiles .icon.linkedin {
+  width: 44%;
+  height: 44%;
+}
+#profiles .icon.email {
+  width: 54%;
+  height: 54%;
 }
 #profiles .round,
 .round:hover {
@@ -861,14 +868,14 @@ blockquote {
 #reach a:hover b {
   text-decoration: underline;
 }
-#reach i {
+#reach .icon {
   width: 28px;
   height: 28px;
   flex: none;
   color: #28d265;
 }
 #reach .email {
-  background: conic-gradient(#4285f4 26%, #34a853 26% 56%, #fbbc05 56% 72%, #ea4335 72%);
+  color: var(--white);
 }
 .team {
   width: min(100%, 380px);

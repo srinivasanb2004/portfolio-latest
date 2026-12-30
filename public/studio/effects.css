@@ -503,9 +503,10 @@
   }
   #profiles {
     gap: 12px;
+    scroll-margin-top: calc(14.1vw + 56px);
   }
   #profiles .round {
-    width: 72px;
+    --diameter: 72px;
   }
   #profiles b {
     font-size: 19px;

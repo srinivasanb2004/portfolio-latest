@@ -175,7 +175,7 @@ const social = [
   ['whatsapp', 'WhatsApp', 'Chat'],
 ];
 social.forEach(([key, name, caption], i) => {
-  const icon = `<i class="icon ${key}" aria-hidden="true"></i>`;
+  const icon = `<svg class="icon ${key}" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mark-${key}"></use></svg>`;
   if (i < 3)
     appendHTML(
       '#profiles',
