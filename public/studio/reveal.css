@@ -1,3 +1,26 @@
+:root { --theme-duration: 620ms; }
+
+/* The sun and crescent share one disc. Slide the cutout across it as it grows. */
+.theme-symbol {
+  display: block;
+  pointer-events: none;
+  transform: rotate(-135deg);
+  transform-origin: center;
+}
+.theme-symbol :is(.theme-disc, .theme-rays) { transform-origin: 12px 12px; }
+.theme-symbol .theme-disc { transform: scale(.48); }
+.theme-symbol .theme-shadow { transform: translate(14px, -14px); }
+.theme-symbol .theme-star {
+  transform-origin: 17.5px 6.5px;
+  transform: scale(0);
+  opacity: 0;
+}
+:is(html[data-theme="light"], body.light-theme) .theme-symbol { transform: rotate(0deg); }
+:is(html[data-theme="light"], body.light-theme) .theme-disc { transform: scale(1); }
+:is(html[data-theme="light"], body.light-theme) .theme-shadow { transform: translate(4.6px, -4.6px); }
+:is(html[data-theme="light"], body.light-theme) .theme-rays { transform: scale(.56); opacity: 0; }
+:is(html[data-theme="light"], body.light-theme) .theme-star { transform: scale(1); opacity: 1; }
+
 /* Keep the previous palette solid beneath the expanding new page. */
 :root.theme-revealing::view-transition { pointer-events: none; }
 :root.theme-revealing::view-transition-group(root),
@@ -8,7 +31,19 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   :root.theme-revealing::view-transition-new(root) {
-    animation: reveal-palette 620ms cubic-bezier(.32, .03, .18, 1) both;
+    animation: reveal-palette var(--theme-duration) cubic-bezier(.32, .03, .18, 1) both;
+  }
+  .theme-symbol { transition: transform var(--theme-duration) cubic-bezier(.34, .02, .2, 1); }
+  .theme-symbol :is(.theme-disc, .theme-shadow) {
+    transition: transform var(--theme-duration) cubic-bezier(.42, 0, .18, 1);
+  }
+  .theme-symbol :is(.theme-rays, .theme-star) {
+    transition: transform 320ms ease-in, opacity 250ms ease-in;
+  }
+  /* Let the silhouette form before its details appear in either direction. */
+  :is(html[data-theme="light"], body.light-theme) .theme-star,
+  :is(html[data-theme="dark"], body.dark-theme) .theme-rays {
+    transition: transform 340ms cubic-bezier(.22, 1.4, .46, 1) 255ms, opacity 200ms ease-out 255ms;
   }
 }
 @keyframes reveal-palette {

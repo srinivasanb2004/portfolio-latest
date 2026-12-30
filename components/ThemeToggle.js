@@ -1,8 +1,7 @@
 'use client';
 
-import { useEffect, useSyncExternalStore } from 'react';
+import { useEffect, useId, useSyncExternalStore } from 'react';
 import { flushSync } from 'react-dom';
-import { Sun, Moon } from 'lucide-react';
 import { revealTheme } from '@/public/studio/reveal';
 
 const THEME_KEY = 'portfolio-theme-green';
@@ -52,6 +51,7 @@ function saveTheme(light) {
 }
 
 export default function ThemeToggle() {
+  const cutoutId = useId();
   const light = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 
   useEffect(() => {
@@ -76,7 +76,18 @@ export default function ThemeToggle() {
       aria-label={light ? 'Switch to dark theme' : 'Switch to light theme'}
       title={light ? 'Switch to dark theme' : 'Switch to light theme'}
     >
-      {light ? <Moon size={18} /> : <Sun size={18} />}
+      <svg className="theme-symbol" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+        <defs>
+          <mask id={cutoutId} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+            <rect width="24" height="24" fill="white" />
+            <circle className="theme-shadow" cx="12" cy="12" r="9.1" fill="black" />
+          </mask>
+        </defs>
+        <path className="theme-rays" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"
+          d="M12 1.7v2.5M12 19.8v2.5M1.7 12h2.5M19.8 12h2.5M4.7 4.7l1.8 1.8M17.5 17.5l1.8 1.8M4.7 19.3l1.8-1.8M17.5 6.5l1.8-1.8" />
+        <circle className="theme-disc" cx="12" cy="12" r="9.5" mask={`url(#${cutoutId})`} />
+        <path className="theme-star" d="M17.5 3.2Q18 6 20.8 6.5Q18 7 17.5 9.8Q17 7 14.2 6.5Q17 6 17.5 3.2Z" />
+      </svg>
     </button>
   );
 }
