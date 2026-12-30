@@ -1,4 +1,6 @@
 'use strict';
+import { revealTheme } from './reveal.js';
+
 // The optional clip should match the still portrait's crop and have a transparent background.
 const settings = {
   portraitVideo: '/studio/assets/portrait.webm',
@@ -96,12 +98,13 @@ function restoreTheme() {
     applyTheme(document.documentElement.dataset.theme === 'light');
   }
 }
-themeSwitch.addEventListener('click', () => {
+function toggleTheme() {
   applyTheme(document.documentElement.dataset.theme !== 'light');
   try {
     localStorage.setItem(themeKey, document.documentElement.dataset.theme);
   } catch { /* The current page still works when storage is blocked. */ }
-});
+}
+themeSwitch.addEventListener('click', () => revealTheme(themeSwitch, toggleTheme));
 window.addEventListener('storage', (event) => {
   if (event.key === themeKey || event.key === null) restoreTheme();
 });

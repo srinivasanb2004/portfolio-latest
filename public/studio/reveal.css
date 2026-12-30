@@ -1,0 +1,17 @@
+/* Keep the previous palette solid beneath the expanding new page. */
+:root.theme-revealing::view-transition { pointer-events: none; }
+:root.theme-revealing::view-transition-group(root),
+:root.theme-revealing::view-transition-old(root),
+:root.theme-revealing::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root.theme-revealing::view-transition-new(root) {
+    animation: reveal-palette 620ms cubic-bezier(.32, .03, .18, 1) both;
+  }
+}
+@keyframes reveal-palette {
+  from { clip-path: circle(0px at var(--reveal-center)); }
+  to { clip-path: circle(var(--reveal-radius) at var(--reveal-center)); }
+}

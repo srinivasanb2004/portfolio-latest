@@ -1,7 +1,9 @@
 'use client';
 
 import { useEffect, useSyncExternalStore } from 'react';
+import { flushSync } from 'react-dom';
 import { Sun, Moon } from 'lucide-react';
+import { revealTheme } from '@/public/studio/reveal';
 
 const THEME_KEY = 'portfolio-theme-green';
 const THEME_EVENT = 'portfolio-theme-change';
@@ -59,8 +61,11 @@ export default function ThemeToggle() {
     document.body.classList.toggle('dark-theme', !light);
   }, [light]);
 
-  function toggle() {
-    saveTheme(!getSnapshot());
+  function toggle(event) {
+    revealTheme(event.currentTarget, () => {
+      // Commit the new icon and palette before the browser captures the view.
+      flushSync(() => saveTheme(!getSnapshot()));
+    });
   }
 
   return (

@@ -1,6 +1,7 @@
 import { siteUrl } from '@/lib/site';
 import './base.css';
 import './orbit.css';
+import '../public/studio/reveal.css';
 import localFont from 'next/font/local';
 
 import { Analytics } from '@vercel/analytics/react';
