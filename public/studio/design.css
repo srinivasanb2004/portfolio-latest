@@ -422,6 +422,12 @@ nav .current {
   position: absolute;
   inset: 0;
 }
+.portrait video {
+  object-fit: fill;
+  /* Preserve the cutout even when the browser decodes WebM without alpha. */
+  mask-image: url("/studio/assets/portrait.webp");
+  mask-size: 100% 100%;
+}
 .intro,
 .summary {
   position: absolute;

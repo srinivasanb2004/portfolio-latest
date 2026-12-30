@@ -1,7 +1,7 @@
 'use strict';
 // The optional clip should match the still portrait's crop and have a transparent background.
 const settings = {
-  portraitVideo: '',
+  portraitVideo: '/studio/assets/portrait.webm',
   mail: 'bsrinivasan2004@gmail.com',
   phone: '916381296152',
   github: 'https://github.com/Srinivasanb2004',
