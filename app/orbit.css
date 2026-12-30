@@ -21,6 +21,19 @@
   --rim: #14142b2b;
   --v3-panel: white;
 }
+.portfolio-theme .theme-toggle {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  background: var(--v3-panel);
+  border: 1px solid var(--rim);
+  border-radius: 50%;
+  color: var(--ink);
+  cursor: pointer;
+}
+.portfolio-theme .theme-toggle:hover { color: var(--violet); border-color: currentColor; }
 .orbit-header, #home { background: var(--sky); color: var(--ink); }
 .orbit-width { width: min(88%, 1320px); margin-inline: auto; }
 .orbit-header { position: fixed; inset: 0 0 auto; z-index: 55; border-bottom: 1px solid var(--rim); }

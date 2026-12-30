@@ -78,6 +78,38 @@ const settings = {
   ],
 };
 const pick = (selector) => document.querySelector(selector);
+const themeKey = 'portfolio-theme-green';
+const themeSwitch = pick('#themeSwitch');
+function applyTheme(light) {
+  const root = document.documentElement;
+  const changed = (root.dataset.theme === 'light') !== light;
+  root.dataset.theme = light ? 'light' : 'dark';
+  pick('meta[name="theme-color"]').content = light ? '#fffaf7' : '#0a0506';
+  themeSwitch.title = light ? 'Switch to dark theme' : 'Switch to light theme';
+  themeSwitch.setAttribute('aria-label', themeSwitch.title);
+  if (changed) window.dispatchEvent(new Event('portfolio-theme-change'));
+}
+function restoreTheme() {
+  try {
+    applyTheme(localStorage.getItem(themeKey) === 'light');
+  } catch {
+    applyTheme(document.documentElement.dataset.theme === 'light');
+  }
+}
+themeSwitch.addEventListener('click', () => {
+  applyTheme(document.documentElement.dataset.theme !== 'light');
+  try {
+    localStorage.setItem(themeKey, document.documentElement.dataset.theme);
+  } catch { /* The current page still works when storage is blocked. */ }
+});
+window.addEventListener('storage', (event) => {
+  if (event.key === themeKey || event.key === null) restoreTheme();
+});
+window.addEventListener('pageshow', (event) => {
+  if (event.persisted) restoreTheme();
+});
+restoreTheme();
+
 const many = (selector) => Array.from(document.querySelectorAll(selector));
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const limit = (n, min = 0, max = 1) => Math.max(min, Math.min(max, n));

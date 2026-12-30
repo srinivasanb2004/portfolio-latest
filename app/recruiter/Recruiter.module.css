@@ -15,6 +15,7 @@
 .bar, .intro, .line { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px 14px; }
 .bar { padding: 18px 0; border-bottom: 1px solid var(--rule); font-size: 14px; }
 .bar > a { min-height: 44px; }
+.bar > button { margin-left: auto; }
 .bar .download { background: var(--accent); color: white; border-radius: 24px; padding: 0 19px; gap: 10px; }
 .intro { margin: 38px 0 16px; gap: 14px; }
 .page p, .page dd { color: var(--muted); }
@@ -43,6 +44,26 @@
   .bar .download { padding: 0 13px; }
   .line { display: block; }
   .line span { display: block; }
+}
+@media (max-width: 375px) {
+  .bar { column-gap: 6px; font-size: 12px; }
+  .bar .download { padding-inline: 9px; gap: 5px; }
+}
+@media (max-width: 350px) {
+  .bar .download svg { display: none; }
+  .bar > a:first-child { gap: 3px; }
+}
+@media screen {
+  :global(.dark-theme) .page {
+    background: var(--sky);
+    color: var(--ink);
+    --accent: var(--violet);
+    --muted: #c1c1d6;
+    --rule: var(--rim);
+  }
+  :global(.dark-theme) .bar .download { background: #6b41cc; }
+  :global(.dark-theme) .intro .status { color: #83ebbb; }
+  :global(.dark-theme) .page .summary { color: #e5e5f9; }
 }
 @media print {
   .page { font-size: 9pt; line-height: 1.32; background: white; min-height: auto; }

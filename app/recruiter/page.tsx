@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import ThemeToggle from '@/components/ThemeToggle';
 import { ArrowLeft, ArrowUpRight, Download, Mail } from 'lucide-react';
 import { certifications, experience, projects, skillGroups } from '@/lib/portfolio';
 import styles from './Recruiter.module.css';
@@ -19,6 +20,7 @@ export default function RecruiterPage() {
       <div className={styles.sheet}>
         <header className={styles.bar}>
           <Link href="/" prefetch={false}><ArrowLeft size={16} /> Interactive portfolio</Link>
+          <ThemeToggle />
           <a className={styles.download} href="/Srinivasan_Resume.pdf" download>Resume <Download size={16} /></a>
         </header>
         <main>

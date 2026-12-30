@@ -29,10 +29,12 @@ function subscribe(callback) {
   }
 
   window.addEventListener('storage', handleStorage);
+  window.addEventListener('pageshow', callback);
   window.addEventListener(THEME_EVENT, callback);
 
   return () => {
     window.removeEventListener('storage', handleStorage);
+    window.removeEventListener('pageshow', callback);
     window.removeEventListener(THEME_EVENT, callback);
   };
 }
@@ -51,6 +53,8 @@ export default function ThemeToggle() {
   const light = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 
   useEffect(() => {
+    // The server snapshot can differ from the palette restored before hydration.
+    if (light !== getSnapshot()) return;
     document.body.classList.toggle('light-theme', light);
     document.body.classList.toggle('dark-theme', !light);
   }, [light]);
@@ -65,6 +69,7 @@ export default function ThemeToggle() {
       className="theme-toggle"
       onClick={toggle}
       aria-label={light ? 'Switch to dark theme' : 'Switch to light theme'}
+      title={light ? 'Switch to dark theme' : 'Switch to light theme'}
     >
       {light ? <Moon size={18} /> : <Sun size={18} />}
     </button>

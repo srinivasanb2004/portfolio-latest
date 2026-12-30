@@ -4,6 +4,15 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#0a0506" />
+    <script>
+      // Restore the palette before the splash screen is painted.
+      try {
+        if (localStorage.getItem('portfolio-theme-green') === 'light') {
+          document.documentElement.dataset.theme = 'light';
+          document.querySelector('meta[name="theme-color"]').content = '#fffaf7';
+        }
+      } catch { /* Private windows can disable storage. */ }
+    </script>
     <title>Srinivasan B | Full Stack &amp; AI Developer</title>
     <meta
       name="description"
@@ -25,6 +34,7 @@
     <link rel="preload" href="/studio/fonts/anton.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/studio/design.css" />
     <link rel="stylesheet" href="/studio/effects.css" />
+    <link rel="stylesheet" href="/studio/theme.css" />
     <script>
       // Preserve links from the old homepage and shared project case studies.
       if (/^#(?:study-|project-|architecture-|case-studies$|engineering$|ai-lab$|terminal$)/.test(location.hash))
@@ -64,6 +74,15 @@
     <nav class="glass" data-scene="Menu" aria-label="Main">
       <b>SB</b><a href="#home" class="current">Home</a><a href="#about">About</a><a href="#work">Work</a
       ><a href="#skills">Skills</a><a href="#contact">Contact</a>
+      <button id="themeSwitch" type="button" class="ghost" aria-label="Switch to light theme" title="Switch to light theme">
+        <svg class="sun" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" />
+        </svg>
+        <svg class="moon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+          <path d="M20.8 14.1A9 9 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z" />
+        </svg>
+      </button>
     </nav>
     <main id="main-content" tabindex="-1">
       <section id="home">

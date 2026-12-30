@@ -33,7 +33,8 @@ import { arrange, drawStores } from './gallery.js';
     sky = pick('#pointers');
   const TAU = 2 * Math.PI,
     ease = (x) => 1 - (1 - limit(x)) ** 3;
-  const sprites = gradient.map((color) => {
+  const lightTheme = () => document.documentElement.dataset.theme === 'light';
+  const makeSprites = (light) => gradient.map((color) => {
     const img = document.createElement('canvas');
     img.width = img.height = 104;
     const c = img.getContext('2d');
@@ -46,13 +47,17 @@ import { arrange, drawStores } from './gallery.js';
     c.lineTo(15, 6);
     c.closePath();
     c.shadowColor = c.fillStyle = color;
-    c.shadowBlur = 20;
+    c.shadowBlur = light ? 6 : 20;
     c.fill();
     c.shadowBlur = 0;
-    c.strokeStyle = '#ffffffbd';
+    c.strokeStyle = light ? '#392024cc' : '#ffffffbd';
     c.lineWidth = 0.85;
     c.stroke();
     return img;
+  });
+  let sprites = makeSprites(lightTheme());
+  addEventListener('portfolio-theme-change', () => {
+    sprites = makeSprites(lightTheme());
   });
   function arrow(c, x, y, i, size = 1, turn = 0, alpha = 1) {
     c.save();
@@ -106,7 +111,7 @@ import { arrange, drawStores } from './gallery.js';
     const r = story.getBoundingClientRect(),
       spot = (innerHeight * 0.85 - r.top) / (r.height + innerHeight * 0.2);
     wordParts.forEach(
-      (word, i) => (word.style.opacity = reduceMotion || i < spot * wordParts.length ? '1' : '.38'),
+      (word, i) => (word.style.opacity = reduceMotion || i < spot * wordParts.length ? '1' : 'var(--reading-opacity, .38)'),
     );
   }
   addEventListener('scroll', measure, { passive: true });
@@ -455,6 +460,7 @@ import { arrange, drawStores } from './gallery.js';
     }
     addEventListener('scroll', staticView, { passive: true });
     addEventListener('resize', staticView);
+    addEventListener('portfolio-theme-change', staticView);
     document.fonts.ready.then(staticView);
     return;
   }
@@ -525,15 +531,39 @@ import { arrange, drawStores } from './gallery.js';
     c.globalAlpha = limit(alpha);
     c.fillStyle = '#ffbead32';
     c.fillRect(x, y, w, h);
-    c.strokeStyle = '#e6edff';
+    c.strokeStyle = lightTheme() ? '#394b73' : '#e6edff';
     c.lineWidth = 1.3;
     c.strokeRect(x, y, w, h);
-    const tag = (l, t, value) => badge(c, l, t, value, '#3f7cff', 'white', '600 11px Instrument', 16, 0);
+    const tag = (l, t, value) => badge(c, l, t, value, lightTheme() ? '#2355bc' : '#3f7cff', 'white', '600 11px Instrument', 16, 0);
     tag(Math.max(0, x), Math.max(0, y - 16), label);
     tag(x + w / 2 - 30, y + h + 5, Math.round(w) + ' × ' + Math.round(h));
     c.restore();
   }
   const random = (arr) => arr[Math.floor(Math.random() * arr.length)];
+  // Keep drifting labels away from text, controls and the portrait. Cache document
+  // coordinates so animation frames don't have to measure every card on scroll.
+  const protectedRegions = many(
+    '.intro, .summary, .portrait, .ticker, main h2, main h3, main p, dl, .desk, .glass, ' +
+    '.project, .demo, .caption, .honors, blockquote, .step article, #profiles a, .actions, footer',
+  ).filter((el) => !el.closest('nav, .orbitCard'));
+  let boundaries = [];
+  function measureRegions() {
+    boundaries = protectedRegions.map((el) => {
+      const r = el.getBoundingClientRect();
+      return { left: r.left, right: r.right, top: r.top + scrollY, bottom: r.bottom + scrollY };
+    }).filter((r) => r.right > r.left);
+  }
+  const resizeRegions = new ResizeObserver(measureRegions);
+  resizeRegions.observe(pick('main'));
+  resizeRegions.observe(pick('#samples'));
+  addEventListener('resize', measureRegions);
+  document.fonts.ready.then(measureRegions);
+  function overlapsContent(x, y, width) {
+    const top = y + scrollY;
+    return y < 70 || boundaries.some((r) =>
+      r.top < top + 38 && r.bottom > top - 3 && r.left < x + width && r.right > x - 3
+    );
+  }
   function wander(a, c, t) {
     if (t > a.until) {
       const choices = Array.from(readyElements).filter((el) => {
@@ -552,8 +582,11 @@ import { arrange, drawStores } from './gallery.js';
         : a.target
           ? random(['reviewing', 'commenting', 'tweaking', '', ''])
           : '';
-      a.tx = innerWidth * (0.06 + 0.82 * Math.random());
-      a.ty = innerHeight * (0.14 + 0.74 * Math.random());
+      for (let attempt = 0; attempt < 10; attempt++) {
+        a.tx = 12 + (innerWidth - 95) * Math.random();
+        a.ty = innerHeight * (0.14 + 0.74 * Math.random());
+        if (!overlapsContent(a.tx, a.ty, 72)) break;
+      }
       a.until = t + 2200 + Math.random() * 3200;
     }
     if (a.target) {
@@ -562,7 +595,7 @@ import { arrange, drawStores } from './gallery.js';
       a.ty = r.bottom + 4;
       if (r.top > innerHeight || r.bottom < 0) a.until = 0;
       if (a.select && Math.hypot(a.tx - a.x, a.ty - a.y) < 30) {
-        c.strokeStyle = '#7fdcec';
+        c.strokeStyle = lightTheme() ? '#006578' : '#7fdcec';
         c.lineWidth = 1.2;
         c.fillStyle = '#fff';
         c.strokeRect(r.left - 4, r.top - 4, r.width + 8, r.height + 8);
@@ -663,7 +696,9 @@ import { arrange, drawStores } from './gallery.js';
       fast = Math.hypot(dx, dy) > 55;
     a.path.push([a.x, a.y]);
     if (a.path.length > 7) a.path.shift();
-    a.alpha += ((a.job || a.i < (mobile ? 3 : 8) ? 1 : 0) - a.alpha) * 0.08;
+    const obscuresText = !a.job && overlapsContent(a.x, a.y, !mobile && a.status ? 158 : 72);
+    const opacity = a.job || a.i < (mobile ? 3 : 8) ? (obscuresText ? 0.12 : 1) : 0;
+    a.alpha += (opacity - a.alpha) * (obscuresText ? 0.32 : 0.08);
     if (a.alpha < 0.02) return;
     c.save();
     c.globalAlpha = a.alpha;
@@ -678,10 +713,12 @@ import { arrange, drawStores } from './gallery.js';
       c.fillRect(a.x - 9, a.y - 1, 18, 2);
       c.fillRect(a.x - 1, a.y - 9, 2, 18);
     } else arrow(c, a.x, a.y, a.i, 1, fast ? direction(dx, dy) : 0);
-    const x = a.x + 12,
-      y = a.y + 14;
-    const w = badge(c, x, y, a.name, color, '#14080a', '700 12px Instrument');
-    if (!mobile && a.status) badge(c, x + w + 2, y, a.status, 'black');
+    if (!obscuresText || a.alpha > 0.15) {
+      const x = a.x + 12,
+        y = a.y + 14;
+      const w = badge(c, x, y, a.name, color, '#14080a', '700 12px Instrument');
+      if (!mobile && a.status) badge(c, x + w + 2, y, a.status, 'black');
+    }
     c.restore();
   }
   let start,

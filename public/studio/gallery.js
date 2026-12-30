@@ -134,7 +134,7 @@ function arrange(now) {
     const scale = 0.42 + 0.58 * depth ** 1.4;
     card.style.transform = `translate(calc(-50% + ${radius * Math.sin(a)}px),${h - 46 - cardHeight - 2 * rise * (1 - depth)}px) scale(${scale})`;
     card.style.zIndex = Math.round(100 * depth);
-    card.style.filter = depth > 0.97 ? 'none' : 'brightness(' + (0.35 + 0.6 * depth) + ')';
+    card.style.filter = depth > 0.97 ? 'none' : 'brightness(var(--card-brightness, ' + (0.35 + 0.6 * depth) + '))';
     card.classList.toggle('front', depth > 0.97);
   });
 }

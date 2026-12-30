@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import ThemeToggle from '@/components/ThemeToggle';
 import ProjectsSection from '@/components/sections/ProjectsSection';
 import CaseStudiesSection from '@/components/sections/CaseStudiesSection';
 import EngineeringSection from '@/components/sections/EngineeringSection';
@@ -23,6 +24,7 @@ export default function Projects() {
         <a href="#ai-lab">AI lab</a>
         <a href="#terminal">Terminal</a>
         <a href="/recruiter">Recruiter view</a>
+        <ThemeToggle />
       </nav>
       <h1 className={styles.title}>Projects and case studies</h1>
       <section id="projects"><ProjectsSection /></section>

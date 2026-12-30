@@ -36,7 +36,15 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en" data-scroll-behavior="smooth">
-      <body className={`portfolio-theme dark-theme ${geist.className}`}>
+      <body className={`portfolio-theme dark-theme ${geist.className}`} suppressHydrationWarning>
+        <script dangerouslySetInnerHTML={{ __html: `
+          try {
+            if (['/projects', '/recruiter'].includes(location.pathname) &&
+                localStorage.getItem('portfolio-theme-green') === 'light') {
+              document.body.classList.replace('dark-theme', 'light-theme');
+            }
+          } catch {}
+        ` }} />
         {children}
         <Analytics />
         <SpeedInsights />
