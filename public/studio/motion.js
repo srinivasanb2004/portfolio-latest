@@ -175,6 +175,47 @@ import { arrange, drawStores } from './gallery.js';
     clearTimeout(lensTimer);
     lensTimer = setTimeout(glassLens, 180);
   });
+  const deskClip = pick('#deskMotion');
+  if (deskClip && !reduceMotion) {
+    deskClip.muted = true;
+    deskClip.addEventListener('playing', () => deskClip.classList.add('playing'));
+    deskClip.addEventListener('error', () => deskClip.classList.remove('playing'));
+    const updateDeskPlayback = () => {
+      if (!document.hidden && visible(deskClip.parentElement)) {
+        if (deskClip.paused) deskClip.play().catch(() => {});
+      } else if (!deskClip.paused) deskClip.pause();
+    };
+    new IntersectionObserver(updateDeskPlayback).observe(deskClip.parentElement);
+    addEventListener('pageshow', updateDeskPlayback);
+    addEventListener('pointerdown', updateDeskPlayback, { once: true, passive: true });
+    document.addEventListener('visibilitychange', updateDeskPlayback);
+    document.fonts.ready.then(() => requestAnimationFrame(updateDeskPlayback));
+  }
+  // Map each burst of typing to the characters it adds to the code sample.
+  const typingBeats = [
+    [0.26, 4], [0.493, 7], [0.779, 11], [0.971, 15], [1.24, 19],
+    [1.497, 22], [1.73, 26], [2.16, 30], [2.41, 34], [2.641, 38],
+    [2.943, 42], [3.137, 45], [3.409, 49], [3.671, 53], [3.91, 57],
+    [4.03, 61], [4.274, 64], [4.495, 68], [4.794, 72], [4.984, 76],
+    [5.246, 79], [5.49, 83], [5.77, 87], [6.02, 91], [6.252, 94],
+    [6.465, 98], [6.763, 102], [6.953, 106], [7.209, 109], [7.45, 113],
+    [7.62, 117], [7.915, 122], [8.187, 126], [8.441, 130], [8.768, 135],
+    [9.03, 139], [9.44, 142], [9.679, 146], [9.868, 149], [10.142, 153],
+    [10.353, 156], [10.555, 159], [10.817, 163], [11.03, 166], [11.12, 171],
+    [11.417, 176], [11.638, 180], [11.94, 185],
+  ];
+  function charactersTyped(t, total) {
+    if (reduceMotion) return total;
+    if (!deskClip || !deskClip.classList.contains('playing')) return Math.floor(t * 0.015) % (total + 60);
+    const seconds = deskClip.currentTime;
+    let count = 0;
+    for (const [time, next] of typingBeats) {
+      if (seconds < time - 0.025) break;
+      const progress = Math.min(1, (seconds - time + 0.025) / 0.136);
+      count = Math.round(count + (next - count) * progress);
+    }
+    return Math.min(total, count);
+  }
   function desk(t) {
     const el = pick('#terminalArt');
     if (!visible(el)) return;
@@ -212,7 +253,7 @@ import { arrange, drawStores } from './gallery.js';
     const source =
       'import { db } from "./db"\n\nasync function getOrders(id) {\n  const orders = await db\n    .select("amount", "date")\n    .from("transactions")\n    .where({ userId: id })\n\n  return orders\n}';
     const lines = source
-      .slice(0, reduceMotion ? source.length : Math.floor(t * 0.015) % (source.length + 60))
+      .slice(0, charactersTyped(t, source.length))
       .split('\n');
     c.font = '600 15px Consolas,monospace';
     lines.forEach((line, i) => {

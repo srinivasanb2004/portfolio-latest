@@ -566,6 +566,17 @@ dd {
   animation: pan 16s ease-in-out infinite alternate;
   transform-origin: 62% 55%;
 }
+.desk video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  pointer-events: none;
+  opacity: 0;
+}
+.desk video.playing { opacity: 1; }
 .desk img {
   display: block;
   width: 100%;
