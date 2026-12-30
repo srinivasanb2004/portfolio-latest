@@ -1,0 +1,19 @@
+.page { min-height: 100vh; }
+.navigation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  align-items: center;
+  padding: 26px max(5vw, (100vw - 1200px) / 2);
+  border-block: 1px solid #ffffff22;
+  font-size: 15px;
+}
+.navigation a:first-child { font-weight: 700; margin-right: auto; }
+.navigation a:hover, .navigation a:focus-visible { text-decoration: underline; }
+.title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}

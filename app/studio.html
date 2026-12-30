@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0a0506" />
+    <title>Srinivasan B | Full Stack &amp; AI Developer</title>
+    <meta
+      name="description"
+      content="Srinivasan B, full stack and AI developer in Coimbatore. Explore DigiGold, Wallet IQ, a digital class register and other web projects."
+    />
+    <link rel="canonical" href="{{siteUrl}}/" />
+    <meta name="author" content="Srinivasan B" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Srinivasan B Portfolio" />
+    <meta property="og:title" content="Srinivasan B | Full Stack &amp; AI Developer" />
+    <meta property="og:description" content="Explore my work on DigiGold, Wallet IQ, and Smart Teacher Register." />
+    <meta property="og:url" content="{{siteUrl}}/" />
+    <meta property="og:image" content="{{siteUrl}}/opengraph-image" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">{{profile}}</script>
+    <link rel="icon" href="/studio/assets/sb.svg" />
+    <link rel="preload" href="/studio/fonts/anton.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/studio/design.css" />
+    <link rel="stylesheet" href="/studio/effects.css" />
+    <script>
+      // Preserve links from the old homepage and shared project case studies.
+      if (/^#(?:study-|project-|architecture-|case-studies$|engineering$|ai-lab$|terminal$)/.test(location.hash))
+        location.replace('/projects' + location.hash);
+      if (!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches)
+        document.documentElement.className = 'opening';
+      setTimeout(() => document.documentElement.classList.remove('opening'), 5000);
+    </script>
+    <script type="module" src="/studio/content.js"></script>
+    <script type="module" src="/studio/gallery.js"></script>
+    <script type="module" src="/studio/motion.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main-content">Skip to content</a>
+    <div id="splash" aria-hidden="true"><b>SB</b></div>
+    <canvas id="pointers" aria-hidden="true"></canvas>
+    <div class="rail start"></div>
+    <div class="rail end"></div>
+    <nav class="glass" data-scene="Menu" aria-label="Main">
+      <b>SB</b><a href="#home" class="current">Home</a><a href="#about">About</a><a href="#work">Work</a
+      ><a href="#skills">Skills</a><a href="#contact">Contact</a>
+    </nav>
+    <main id="main-content" tabindex="-1">
+      <section id="home">
+        <div class="perspective"></div>
+        <div class="billboard" data-scene="Title" aria-hidden="true">PORTFOLIO</div>
+        <div class="portrait" data-scene="Photo">
+          <svg
+            viewBox="0 0 1150 981"
+            role="img"
+            aria-label="Srinivasan B in a black jacket"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <defs>
+              <clipPath id="crop">
+                <path
+                  d="M110 1009L119 915L134 862L150 833Q144 810 168 766L181 730Q200 686 224 653Q227 624 248 613L274 599Q287 585 326 570L391 545Q382 530 410 510Q406 480 422 460Q415 394 510 383L505 347Q496 330 501 310Q500 278 515 279L506 235Q492 180 510 139L523 109Q544 76 585 59L610 51Q669 38 698 36Q753 39 798 63Q858 82 864 121Q868 145 850 165Q857 187 852 218L848 281Q866 283 862 329L851 377Q856 410 832 412Q887 433 885 521Q912 539 904 557L1005 606Q1063 627 1073 672L1110 764L1010 767Q976 767 970 795L925 1009Z"
+                  transform="translate(-110 -28)"
+                />
+              </clipPath>
+              <linearGradient id="fabric" x2="1" y2=".3">
+                <stop stop-color="#0a0812" />
+                <stop offset=".63" stop-color="#080816" />
+                <stop offset=".94" stop-color="#0c0c1a" />
+                <stop offset="1" stop-color="#171835" />
+              </linearGradient>
+            </defs>
+            <path d="M777 981L845 697L993 721Q1040 817 1061 981Z" fill="url(#fabric)" />
+            <image
+              href="/studio/assets/portrait.jpg"
+              x="-110"
+              y="-28"
+              width="1402"
+              height="1122"
+              clip-path="url(#crop)"
+            />
+          </svg>
+          <video id="livePortrait" muted playsinline loop hidden></video>
+        </div>
+        <div class="intro">
+          <div data-scene="Name">
+            <p class="hand">Hello, I’m</p>
+            <h1>Srinivasan<br />B<em>.</em></h1>
+          </div>
+          <p class="role" data-scene="Text">Full Stack<br />&amp; AI Developer</p>
+          <p class="bio" data-scene="Text">
+            I build web apps for jewellers and teachers, and AI tools that turn receipts into expense records.
+          </p>
+          <div class="actions" data-scene="Buttons">
+            <a class="button" href="#work">View my work</a
+            ><a class="button ghost" href="#contact">Get in touch</a>
+          </div>
+        </div>
+        <div class="summary">
+          <article class="glass" data-scene="Card">
+            <div class="micro"><span>What I do</span><span>Coimbatore, India</span></div>
+            <h2>From storefronts to the APIs behind them</h2>
+            <p>I connect React interfaces to Node.js services and PostgreSQL databases.</p>
+          </article>
+          <div class="glass metric" data-scene="Card">
+            <strong data-goal="7">7</strong>projects<br />built
+          </div>
+          <div class="glass metric" data-scene="Card">
+            <strong data-goal="3">3</strong>certificates<br />earned
+          </div>
+          <div class="glass metric" data-scene="Card">
+            <strong data-goal="2">2</strong>featured<br />roles
+          </div>
+        </div>
+        <div class="ticker"></div>
+      </section>
+      <section class="band split" id="about">
+        <div>
+          <p class="eyebrow" data-scene="Text">01 / About</p>
+          <h2 class="subtitle" data-scene="Heading">Background &amp;<br />approach</h2>
+          <dl data-scene="Details">
+            <dt>Education</dt>
+            <dd>B.Sc. Information Technology</dd>
+            <dt>Based in</dt>
+            <dd>Coimbatore, Tamil Nadu</dd>
+            <dt>Speaks</dt>
+            <dd>English, Tamil</dd>
+            <dt>Focus</dt>
+            <dd>Full stack development &amp; AI</dd>
+          </dl>
+          <figure class="desk" data-scene="Photo">
+            <div>
+              <img
+                src="/studio/assets/desk.jpg"
+                width="1402"
+                height="1122"
+                alt="Illustration of Srinivasan at his laptop"
+              /><canvas aria-hidden="true" id="terminalArt"></canvas>
+            </div>
+          </figure>
+        </div>
+        <div>
+          <p id="story" data-scene="Text">
+            I build <em>full stack applications</em> for people who use them every day. At Twenty4, I work on
+            <em>digital gold storefronts</em> and the tools jewellers use to manage transactions. In my own
+            projects, I use <em>AI to cut down on manual data entry.</em>
+          </p>
+          <p class="muted more" data-scene="Text">
+            I used the layout of a paper class register for my attendance app. With Wallet IQ, I connected
+            receipt scanning to a model that suggests a spending category. Outside work, I play basketball,
+            read and watch documentaries.
+          </p>
+        </div>
+      </section>
+      <section class="band" id="experience">
+        <p class="eyebrow" data-scene="Text">02 / Experience</p>
+        <header>
+          <h2 class="display" data-scene="Heading">My<br /><em>experience.</em></h2>
+          <p data-scene="Text">
+            I started with responsive interfaces and now work across the stack at Twenty4 Jewellery.
+          </p>
+        </header>
+        <div class="grid jobs">
+          <article data-scene="Role" class="glass">
+            <span class="date">Present · Twenty4 Jewellery</span>
+            <h3>Junior Full Stack Developer</h3>
+            <ul>
+              <li>Build storefronts and admin tools for jewellers.</li>
+              <li>Connect live rates, purchases and transaction history to the same data.</li>
+            </ul>
+            <div class="chips">Next.js|Node.js|PostgreSQL|Redis</div>
+          </article>
+          <article data-scene="Role" class="glass">
+            <span class="date">Oct – Dec 2024 · Error Makes Clever</span>
+            <h3>Full Stack Developer Intern</h3>
+            <ul>
+              <li>Turned mockups into responsive web pages.</li>
+              <li>Added motion and interaction to reusable React components.</li>
+            </ul>
+            <div class="chips">React|Next.js|Tailwind CSS</div>
+          </article>
+        </div>
+      </section>
+      <section class="band" id="work">
+        <div id="streaks" aria-hidden="true"></div>
+        <p class="eyebrow" data-scene="Text">03 / Selected work</p>
+        <header>
+          <h2 class="display" data-scene="Heading">Things I've<br /><em>built.</em></h2>
+          <p data-scene="Text">
+            Five projects across retail, education and AI. Try three interactive examples right here.
+          </p>
+        </header>
+        <div
+          data-scene="Projects"
+          id="orbit"
+          role="group"
+          aria-label="Project carousel, click a card or swipe"
+        >
+          <canvas id="tracks" aria-hidden="true"></canvas>
+        </div>
+        <p class="caption">Project illustrations. Select a card to bring it forward, or swipe to rotate.</p>
+        <div id="projects"></div>
+        <div id="samples"></div>
+      </section>
+      <section class="band" id="skills">
+        <p class="eyebrow" data-scene="Text">04 / Capabilities</p>
+        <header>
+          <h2 class="display" data-scene="Heading">The<br /><em>toolkit.</em></h2>
+          <p data-scene="Text">
+            Most days I move between a React component, a Node.js endpoint and a database query.
+          </p>
+        </header>
+        <div id="tools" class="grid"></div>
+      </section>
+      <section class="band split compact" id="record">
+        <div>
+          <p class="eyebrow" data-scene="Text">05 / Track record</p>
+          <h2 class="display" data-scene="Heading">Beyond<br /><em>the code.</em></h2>
+          <div class="score">
+            <strong data-scene="Number"><span data-goal="85.8">85.8</span>%</strong>
+            <p data-scene="Text">
+              in my B.Sc. in Information Technology at Sri Krishna Adithya College of Arts and Science.
+            </p>
+          </div>
+        </div>
+        <div class="honors">
+          <div data-scene="Row">
+            <section>
+              <h3>Best Outgoing Student</h3>
+              <p>Sri Krishna Adithya College of Arts and Science</p>
+            </section>
+            <b>AWARD</b>
+          </div>
+          <div data-scene="Row">
+            <section>
+              <h3>Research presentation on ChatGPT</h3>
+              <p>International conference in Mumbai</p>
+            </section>
+            <b>PAPER</b>
+          </div>
+        </div>
+      </section>
+      <section class="band compact" id="credentials">
+        <h2 class="display" data-scene="Heading">My <em>certificates.</em></h2>
+        <div id="certs" class="grid"></div>
+        <div class="actions" data-scene="Buttons">
+          <a data-link="linkedin" class="button">View on LinkedIn</a>
+        </div>
+      </section>
+      <section class="band split compact thought">
+        <div>
+          <h2 class="display" data-scene="Heading">From paper<br /><em>to pixels.</em></h2>
+          <p data-scene="Text" class="muted more">
+            In Smart Teacher Register, I kept the familiar class list and brought attendance, marks and fees
+            together.
+          </p>
+        </div>
+        <blockquote data-scene="Note">
+          A teacher should be able to open a class and start taking attendance.
+        </blockquote>
+      </section>
+      <section class="band" id="journey">
+        <p class="eyebrow" data-scene="Text">06 / Journey</p>
+        <header>
+          <h2 class="display" data-scene="Heading">My<br /><em>journey.</em></h2>
+          <p data-scene="Text">
+            From studying information technology to building software for jewellery retailers.
+          </p>
+        </header>
+        <div class="route">
+          <canvas id="road" aria-hidden="true"></canvas>
+          <div id="milestones"></div>
+        </div>
+      </section>
+      <section class="band connect">
+        <h2 class="display" data-scene="Heading">Find me <em>here.</em></h2>
+        <div id="profiles"></div>
+      </section>
+      <section class="ticker" aria-hidden="true"></section>
+      <section class="band split compact" id="contact">
+        <div>
+          <p class="eyebrow" data-scene="Text">07 / Contact</p>
+          <h2 class="display" data-scene="Heading">Let’s build<br /><em>something smart.</em></h2>
+          <p class="more" data-scene="Text">I’m open to full stack and AI development opportunities.</p>
+          <div id="reach">
+            <a data-link="whatsapp" data-scene="Card" class="glass"
+              ><i class="icon whatsapp"></i
+              ><span><b>Chat on WhatsApp</b><small>Tap to send me a message</small></span></a
+            ><a data-link="email" data-scene="Card" class="glass"
+              ><i class="icon email"></i><span><b>Send an email</b><small id="address"></small></span
+            ></a>
+          </div>
+          <div class="actions" data-scene="Buttons">
+            <button id="copy" class="ghost">Copy my email</button
+            ><button class="ghost" id="request">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                <path
+                  d="M6 10V7a6 6 0 0 1 12 0v3h1a2 2 0 0 1 2 2v10H3V12a2 2 0 0 1 2-2Zm3 0h6V7a3 3 0 0 0-6 0Z"
+                  fill="currentColor"
+                /></svg
+              >Resume
+            </button>
+          </div>
+          <div class="actions" id="mini" data-scene="Links"></div>
+          <form id="hello" class="glass" data-scene="Form">
+            <h3>Visiting? Tell me who you are</h3>
+            <div class="fields">
+              <label>Your name<input name="name" required maxlength="80" autocomplete="name" /></label
+              ><label
+                >Company or college<input name="company" autocomplete="organization" maxlength="80"
+              /></label>
+            </div>
+            <label>Message (optional)<input name="message" maxlength="400" /></label><button>Say hi</button
+            ><output role="status"></output>
+          </form>
+        </div>
+        <figure class="team">
+          <canvas id="disc" aria-hidden="true"></canvas>
+          <figcaption class="micro">The whole team is already here</figcaption>
+        </figure>
+      </section>
+    </main>
+    <footer>
+      <svg role="img" aria-label="Srinivasan B" id="signature" viewBox="0 0 510 110">
+        <text y="92">SRINIVASAN B</text>
+        <text y="92">SRINIVASAN B</text>
+        <text y="92">SRINIVASAN B</text>
+      </svg>
+      <div class="micro">
+        <span>© <span id="year"></span> Srinivasan B</span><time></time>
+        <a href="/projects">All 7 projects</a>
+        <a href="/recruiter">Recruiter view</a>
+        <a href="#home">Back to top</a>
+      </div>
+    </footer>
+    <dialog id="paper" aria-label="Certification">
+      <div id="large"></div>
+      <p>Credential summary · Original scan not displayed</p>
+      <button type="button" data-dismiss>Close</button>
+    </dialog>
+    <dialog id="resume" aria-labelledby="askTitle">
+      <form>
+        <span class="lock"></span>
+        <h2 id="askTitle">Permission needed</h2>
+        <p>Tell me a little about the opportunity and I’ll reply by email with my résumé.</p>
+        <label>Your name<input name="name" maxlength="80" autocomplete="name" required /></label>
+        <label
+          >Your email<input name="email" type="email" required autocomplete="email" maxlength="120"
+        /></label>
+        <label>Company and reason<input name="why" maxlength="200" required /></label>
+        <div class="actions">
+          <button>Ask for permission</button><button value="gmail" class="ghost">Ask with Gmail</button
+          ><button type="button" class="ghost" data-dismiss>Close</button>
+        </div>
+        <output role="status"></output>
+      </form>
+    </dialog>
+    <script>
+      if (location.hostname.endsWith('.vercel.app')) {
+        for (const service of ['insights', 'speed-insights']) {
+          const script = document.createElement('script');
+          script.src = '/_vercel/' + service + '/script.js';
+          if (service === 'speed-insights') script.dataset.route = '/';
+          document.head.append(script);
+        }
+      }
+    </script>
+  </body>
+</html>

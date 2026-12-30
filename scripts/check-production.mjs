@@ -23,7 +23,7 @@ async function audit(origin) {
   const site = 'https://srinivasanb.vercel.app';
   const sitemap = String(await read('/sitemap.xml'));
   assert.ok(String(await read('/robots.txt')).includes(site + '/sitemap.xml'));
-  for (const [path, jsLimit, cssLimit] of [['/', 235, 23], ['/recruiter', 210, 11]]) {
+  for (const [path, jsLimit, cssLimit] of [['/', 235, 23], ['/recruiter', 210, 11], ['/projects', 235, 23]]) {
     const html = String(await read(path));
     const canonical = new URL(path, site).href;
     assert.ok(sitemap.includes('<loc>' + canonical.replace(/\/$/, '') + '</loc>'), path + ' missing from sitemap');
@@ -35,7 +35,7 @@ async function audit(origin) {
     pages.set(path, { ids, html });
 
     const sizes = { js: 0, css: 0 };
-    const files = new Set([...html.matchAll(/\s(?:src|href)="(\/_next\/static\/[^"]+\.(?:js|css)(?:\?[^"]*)?)"/g)].map(m => m[1]));
+    const files = new Set([...html.matchAll(/\s(?:src|href)="(\/(?:_next\/static|studio)\/[^"]+\.(?:js|css)(?:\?[^"]*)?)"/g)].map(m => m[1]));
     for (const file of files) {
       if (!assets.has(file)) assets.set(file, gzipSync(await read(file)).length);
       sizes[new URL(file, origin).pathname.split('.').pop()] += assets.get(file);
@@ -47,8 +47,13 @@ async function audit(origin) {
   }
 
   const checked = new Set();
-  for (const [path, { html }] of pages) {
-    assert.ok(html.includes('href="/Srinivasan_Resume.pdf"'));
+  for (const [path, { html, ids }] of pages) {
+    if (path === '/recruiter') assert.ok(html.includes('href="/Srinivasan_Resume.pdf"'));
+    if (path === '/') {
+      assert.ok(ids.includes('resume') && ids.includes('request') && ids.includes('pointers'));
+      assert.ok(html.includes('href="/recruiter"') && html.includes('href="/projects"'));
+      for (const [, src] of html.matchAll(/(?:src|href)="(\/studio\/[^"]+)"/g)) await read(src);
+    }
     for (const [, href] of html.matchAll(/<a\b[^>]*\shref="([^"]+)"/g)) {
       const url = new URL(href, origin + path);
       if (url.origin !== origin || checked.has(url.href)) continue;

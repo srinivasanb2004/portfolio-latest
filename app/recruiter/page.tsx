@@ -54,7 +54,7 @@ export default function RecruiterPage() {
                   const project = projects.find(item => item.id === id);
                   if (!project) return null;
                   return <div className={styles.item} key={id}>
-                    <h3><a href={`/#study-${id}`}>{project.title} <ArrowUpRight size={15} /></a></h3>
+                    <h3><a href={`/projects#study-${id}`}>{project.title} <ArrowUpRight size={15} /></a></h3>
                     <p>{project.description}</p>
                     <div className={styles.links}>
                       <a href={project.demo}>{project.github ? 'Live demo' : 'Storefront'}</a>
@@ -62,7 +62,7 @@ export default function RecruiterPage() {
                     </div>
                   </div>;
                 })}
-                <Link className={styles.all} href="/#projects" prefetch={false}>All {projects.length} projects <ArrowUpRight size={16} /></Link>
+                <Link className={styles.all} href="/projects#projects" prefetch={false}>All {projects.length} projects <ArrowUpRight size={16} /></Link>
               </section>
             </div>
             <div>
